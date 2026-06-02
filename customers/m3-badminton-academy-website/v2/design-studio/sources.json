@@ -1,0 +1,226 @@
+{
+  "approvedSourceVersionIds": [
+    "sv_design_studio_pricing_offers_2026_05_27",
+    "sv_design_studio_engineering_constraints_2026_05_27",
+    "sv_design_studio_product_positioning_2026_05_27",
+    "sv_design_studio_brand_voice_2026_05_27",
+    "sv_design_studio_design_system_2026_05_27",
+    "sv_design_studio_legal_scope_limits_2026_05_27"
+  ],
+  "projectAssets": [
+    {
+      "assetId": "design_asset_mpx7m6we_df2c4b68",
+      "kind": "photo",
+      "fileName": "founder_m3.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 241801,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpx7m6we_df2c4b68?tenantId=tenant_duocode_design_studio&projectId=design_project_mpx732a9",
+      "usagePolicy": "customer_provided_reference",
+      "metadata": {
+        "blobAccess": "private",
+        "commitReason": "attached_to_sent_message",
+        "committedAt": "2026-06-02T22:29:26.823Z",
+        "committedByMessageId": "user_mpx7mocm_kpprqu",
+        "lifecycle": "pending_message_attachment",
+        "source": "chat_upload",
+        "uploadedAt": "2026-06-02T22:29:07.134Z"
+      }
+    },
+    {
+      "assetId": "design_asset_mpx74v8c_959cb02a",
+      "kind": "photo",
+      "fileName": "pexels-8007167-badminton-racket-court-training.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 283344,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpx74v8c_959cb02a?tenantId=tenant_duocode_design_studio&projectId=design_project_mpx732a9",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "Three women athletes posing with badminton rackets in a gym setting, showcasing sports apparel and equipment.",
+        "blobAccess": "private",
+        "height": 4160,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "SHVETS production",
+        "photographerUrl": "https://www.pexels.com/@shvets-production",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "8007167",
+        "searchQuery": "badminton racket court training",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mpx74oz1_h9ypq3ol",
+        "sourceUrl": "https://www.pexels.com/photo/women-standing-with-badminton-rackets-in-front-of-their-faces-8007167/",
+        "sourcedAt": "2026-06-02T22:15:38.241Z",
+        "width": 6240
+      }
+    },
+    {
+      "assetId": "design_asset_mpx74u70_69f24650",
+      "kind": "photo",
+      "fileName": "pexels-26238663-badminton-coaching-youth-training.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 100378,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpx74u70_69f24650?tenantId=tenant_duocode_design_studio&projectId=design_project_mpx732a9",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "A cheerful woman enjoys playing badminton indoors, showcasing an active lifestyle in a gym environment.",
+        "blobAccess": "private",
+        "height": 4480,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "Ben Cheers",
+        "photographerUrl": "https://www.pexels.com/@bennycool",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "26238663",
+        "searchQuery": "badminton coaching youth training",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mpx74oz1_h9ypq3ol",
+        "sourceUrl": "https://www.pexels.com/photo/woman-playing-badminton-at-the-gym-26238663/",
+        "sourcedAt": "2026-06-02T22:15:36.356Z",
+        "width": 6720
+      }
+    },
+    {
+      "assetId": "design_asset_mpx74sqs_33854743",
+      "kind": "photo",
+      "fileName": "pexels-8007094-badminton-training-indoor-court.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 201378,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpx74sqs_33854743?tenantId=tenant_duocode_design_studio&projectId=design_project_mpx732a9",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "Back view of a woman playing badminton on an indoor court. Action shot capturing skill and movement.",
+        "blobAccess": "private",
+        "height": 3991,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "SHVETS production",
+        "photographerUrl": "https://www.pexels.com/@shvets-production",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "8007094",
+        "searchQuery": "badminton training indoor court",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mpx74oz1_h9ypq3ol",
+        "sourceUrl": "https://www.pexels.com/photo/woman-playing-badminton-at-court-8007094/",
+        "sourcedAt": "2026-06-02T22:15:35.028Z",
+        "width": 5986
+      }
+    },
+    {
+      "assetId": "design_asset_mpx733ht_3eb061b8",
+      "kind": "logo",
+      "fileName": "m3_logo.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 135396,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpx733ht_3eb061b8?tenantId=tenant_duocode_design_studio&projectId=design_project_mpx732a9",
+      "usagePolicy": "customer_provided_reference",
+      "metadata": {
+        "blobAccess": "private",
+        "commitReason": "attached_to_sent_message",
+        "committedAt": "2026-06-02T22:15:13.175Z",
+        "committedByMessageId": "user_mpx74dny_53lj04",
+        "lifecycle": "pending_message_attachment",
+        "source": "chat_upload",
+        "uploadedAt": "2026-06-02T22:14:15.364Z"
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citationKey": "src_design_studio_pricing_offers:sv_design_studio_pricing_offers_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-XBVnMB7LLyUgrwhEBPZxRk",
+      "providerMode": "openai",
+      "score": 0.5102,
+      "sourceDocumentId": "src_design_studio_pricing_offers",
+      "sourceVersionId": "sv_design_studio_pricing_offers_2026_05_27",
+      "title": "DuoCode Design Studio Pricing And Offers"
+    },
+    {
+      "citationKey": "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-FGVx9mmG5etWuhoZ2X1zHc",
+      "providerMode": "openai",
+      "score": 0.4567,
+      "sourceDocumentId": "src_design_studio_engineering_constraints",
+      "sourceVersionId": "sv_design_studio_engineering_constraints_2026_05_27",
+      "title": "DuoCode Design Studio Engineering Constraints"
+    },
+    {
+      "citationKey": "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-6Do2FZYT7byae2rTyiSfaK",
+      "providerMode": "openai",
+      "score": 0.4284,
+      "sourceDocumentId": "src_design_studio_product_positioning",
+      "sourceVersionId": "sv_design_studio_product_positioning_2026_05_27",
+      "title": "DuoCode Design Studio Product Positioning"
+    },
+    {
+      "citationKey": "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-5FmGZg5qtHnErxmhm5aLuf",
+      "providerMode": "openai",
+      "score": 0.4026,
+      "sourceDocumentId": "src_design_studio_brand_voice",
+      "sourceVersionId": "sv_design_studio_brand_voice_2026_05_27",
+      "title": "DuoCode Design Studio Brand Voice"
+    },
+    {
+      "citationKey": "src_design_studio_design_system:sv_design_studio_design_system_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-8Pt6PG8u12YrjPUzW1sf2h",
+      "providerMode": "openai",
+      "score": 0.3742,
+      "sourceDocumentId": "src_design_studio_design_system",
+      "sourceVersionId": "sv_design_studio_design_system_2026_05_27",
+      "title": "DuoCode Design Studio Design System Rules"
+    },
+    {
+      "citationKey": "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-C4M26THWTr46UN8obHYf8k",
+      "providerMode": "openai",
+      "score": 0.3413,
+      "sourceDocumentId": "src_design_studio_legal_scope_limits",
+      "sourceVersionId": "sv_design_studio_legal_scope_limits_2026_05_27",
+      "title": "DuoCode Design Studio Legal And Scope Limits"
+    }
+  ],
+  "sourceBackedClaims": [
+    {
+      "citationKeys": [
+        "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27",
+        "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27",
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "当前交付应规划为 inspectable prototype / draft artifact，而不是已批准或生产就绪的网站；生成工作在批准前应保持为 proposal、prototype、draft 或 preview。"
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27"
+      ],
+      "claim": "single_html 是第一版原型的默认合适层级；该 artifact 不应需要 npm install，也不应嵌入 secrets。"
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27",
+        "src_design_studio_pricing_offers:sv_design_studio_pricing_offers_2026_05_27"
+      ],
+      "claim": "本原型不得承诺生产就绪、法律/合规保证、安全认证、付款完成或真实后端行为；真实发布或付款状态需要相应验证和审批。"
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27",
+        "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27",
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "DuoCode/Design Studio 的产品事实、价格、政策或能力声明需要基于已批准来源；客户网站内容中未被客户确认的业务事实应作为建议、占位或待确认处理。"
+    }
+  ],
+  "forbiddenClaims": [
+    "不要声称 M3 Badminton Academy 有真实认证教练、获奖记录、固定地址、真实课表、真实价格、真实学生人数、真实升学/比赛成绩或真实客户评价，除非客户后续以文字明确提供。",
+    "不要把 Pexels/stock/reference 图片中的人物、场地或活动说成 M3 Badminton Academy 的真实教练、真实学生、真实设施或真实赛事。",
+    "不要实现或暗示真实在线付款、真实预约提交、真实 CRM/WhatsApp/邮件集成、真实后台管理或生产部署。",
+    "不要承诺训练效果、比赛成绩、升学结果或 guaranteed improvement。",
+    "不要在客户网站中使用 DuoCode 或 Design Studio 品牌作为页面视觉身份或对外文案。"
+  ]
+}
