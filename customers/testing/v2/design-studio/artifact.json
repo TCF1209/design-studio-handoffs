@@ -1,0 +1,36 @@
+{
+  "artifactId": "design_artifact_design_revision_run_mpuzaxwi_3mfqzoj1",
+  "tier": "single_html",
+  "entrypoint": "prototype.html",
+  "files": [
+    {
+      "path": "prototype.html",
+      "sha256": "796e83c1ef8c81df028b8709899f96b340ccbe412e7ef464590a8c98b90c98cf",
+      "byteSize": 67375,
+      "contentType": "text/html"
+    }
+  ],
+  "screenshots": [
+    {
+      "viewport": "desktop",
+      "path": "screenshots\\desktop.png",
+      "sha256": "ad5e0fcedc8a57260c46d7c0692e513ddfe4aaa21a13bd3a3d504493ca06f208",
+      "byteSize": 134492
+    },
+    {
+      "viewport": "mobile",
+      "path": "screenshots\\mobile.png",
+      "sha256": "c216ce3eef62e6a81cb232c29b6071b115f82028d9591c25f35ab49ac95a992d",
+      "byteSize": 130712
+    }
+  ],
+  "provider": {
+    "workerProvider": "claude_managed",
+    "providerSessionId": "sesn_01Qr1SgphcXN4u5KmeDM4yEQ",
+    "agentId": "agent_018nwJ6b5W9p9ZKrD5beRsKz",
+    "environmentId": "env_017Pe4DLurvfWaY9WXz9Nr1U",
+    "agentConfigVersion": "v2",
+    "permissionPolicyVersion": "design-studio-permission-v1"
+  },
+  "createdAt": "2026-06-01T09:07:25.946Z"
+}

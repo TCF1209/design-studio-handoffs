@@ -1,0 +1,145 @@
+{
+  "approvedSourceVersionIds": [
+    "sv_design_studio_engineering_constraints_2026_05_27",
+    "sv_design_studio_pricing_offers_2026_05_27",
+    "sv_design_studio_design_system_2026_05_27",
+    "sv_design_studio_product_positioning_2026_05_27",
+    "sv_design_studio_brand_voice_2026_05_27",
+    "sv_design_studio_legal_scope_limits_2026_05_27"
+  ],
+  "projectAssets": [
+    {
+      "assetId": "design_asset_mpuymsmq_a985ed04",
+      "kind": "photo",
+      "fileName": "founder_m3.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 241801,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpuymsmq_a985ed04?tenantId=tenant_duocode_design_studio&projectId=design_project_mpuydi9v",
+      "usagePolicy": "customer_provided_reference",
+      "metadata": {
+        "blobAccess": "private",
+        "source": "chat_upload",
+        "uploadedAt": "2026-06-01T08:42:05.437Z"
+      }
+    },
+    {
+      "assetId": "design_asset_mpuyglpl_f490022e",
+      "kind": "logo",
+      "fileName": "m3_logo.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 135396,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpuyglpl_f490022e?tenantId=tenant_duocode_design_studio&projectId=design_project_mpuydi9v",
+      "usagePolicy": "customer_provided_reference",
+      "metadata": {
+        "blobAccess": "private",
+        "source": "chat_upload",
+        "uploadedAt": "2026-06-01T08:37:16.211Z"
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citationKey": "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-FGVx9mmG5etWuhoZ2X1zHc",
+      "providerMode": "openai",
+      "score": 0.4802,
+      "sourceDocumentId": "src_design_studio_engineering_constraints",
+      "sourceVersionId": "sv_design_studio_engineering_constraints_2026_05_27",
+      "title": "DuoCode Design Studio Engineering Constraints"
+    },
+    {
+      "citationKey": "src_design_studio_pricing_offers:sv_design_studio_pricing_offers_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-XBVnMB7LLyUgrwhEBPZxRk",
+      "providerMode": "openai",
+      "score": 0.4748,
+      "sourceDocumentId": "src_design_studio_pricing_offers",
+      "sourceVersionId": "sv_design_studio_pricing_offers_2026_05_27",
+      "title": "DuoCode Design Studio Pricing And Offers"
+    },
+    {
+      "citationKey": "src_design_studio_design_system:sv_design_studio_design_system_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-8Pt6PG8u12YrjPUzW1sf2h",
+      "providerMode": "openai",
+      "score": 0.4692,
+      "sourceDocumentId": "src_design_studio_design_system",
+      "sourceVersionId": "sv_design_studio_design_system_2026_05_27",
+      "title": "DuoCode Design Studio Design System Rules"
+    },
+    {
+      "citationKey": "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-6Do2FZYT7byae2rTyiSfaK",
+      "providerMode": "openai",
+      "score": 0.4292,
+      "sourceDocumentId": "src_design_studio_product_positioning",
+      "sourceVersionId": "sv_design_studio_product_positioning_2026_05_27",
+      "title": "DuoCode Design Studio Product Positioning"
+    },
+    {
+      "citationKey": "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-5FmGZg5qtHnErxmhm5aLuf",
+      "providerMode": "openai",
+      "score": 0.3547,
+      "sourceDocumentId": "src_design_studio_brand_voice",
+      "sourceVersionId": "sv_design_studio_brand_voice_2026_05_27",
+      "title": "DuoCode Design Studio Brand Voice"
+    },
+    {
+      "citationKey": "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-C4M26THWTr46UN8obHYf8k",
+      "providerMode": "openai",
+      "score": 0.2957,
+      "sourceDocumentId": "src_design_studio_legal_scope_limits",
+      "sourceVersionId": "sv_design_studio_legal_scope_limits_2026_05_27",
+      "title": "DuoCode Design Studio Legal And Scope Limits"
+    }
+  ],
+  "sourceBackedClaims": [
+    {
+      "citationKeys": [
+        "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27"
+      ],
+      "claim": "For this project, single_html is appropriate because Single HTML is the default artifact tier for first-pass prototypes, and the artifact must not require npm install or embed secrets."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "The generated website should be treated as a draft prototype until reviewed; publishing requires recorded approval."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "The worker may propose copy, layout, interaction ideas, and prototype behavior, but unsupported customer claims should be labeled as proposals/placeholders rather than presented as verified facts."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "The prototype must not claim live backend behavior unless it calls a real approved endpoint, so the registration form should be a static/front-end simulated interaction only."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27",
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "Generated work should be labeled as proposal, prototype, draft, preview, or artifact until approved, and should avoid exaggerated claims such as guaranteed conversion increase or instant production readiness."
+    }
+  ],
+  "forbiddenClaims": [
+    "Do not state real founder name, biography, certifications, tournament history, coaching years, or achievements unless the customer provides them in text; if used, label as 示例 / 待确认.",
+    "Do not state real coach names, credentials, certifications, national-team history, awards, or experience unless provided by customer; use placeholder coach profiles only.",
+    "Do not claim verified student outcomes, competition wins, school team admissions, ranking improvements, or guaranteed skill improvement; use 示例成果 only.",
+    "Do not present prices as final or official; all generated prices must be labeled 示例价格 / 待确认.",
+    "Do not present address, phone number, WhatsApp, email, social media, or business hours as real unless provided later; use placeholder labels.",
+    "Do not claim safety, legal compliance, insurance coverage, child protection policy, certification, or professional accreditation without customer-provided evidence.",
+    "Do not claim the registration form sends real enquiries or processes payment; it is a prototype interaction only.",
+    "Do not use DuoCode/Design Studio branding, company name, logo, colors, or service claims inside the M3 Badminton Academy website."
+  ]
+}
