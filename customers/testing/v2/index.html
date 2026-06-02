@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M3 Badminton Academy | 专业羽毛球训练学院</title>
+<meta name="description" content="M3 Badminton Academy — 系统化羽毛球训练，从基础动作到比赛意识。青少年班、成人班、私教课程。">
+<style>
+:root {
+  --brand-primary: #0B0D10;
+  --brand-accent: #D6B25E;
+  --brand-sport: #2DD4BF;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F6F2;
+  --text: #0B0D10;
+  --muted: #6B7280;
+  --border: #E8ECEF;
+  --radius-card: 12px;
+  --space-section: 96px;
+  --shadow-card: 0 4px 24px rgba(11,13,16,0.08);
+  --font-heading: 'PingFang SC','Microsoft YaHei','Noto Sans SC','Helvetica Neue',Arial,sans-serif;
+  --font-body: 'PingFang SC','Microsoft YaHei','Noto Sans SC','Helvetica Neue',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--surface);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:var(--space-section) 0}
+.section-alt{background:var(--surface-alt)}
+.tag{display:inline-block;padding:4px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.tag-gold{background:var(--brand-accent);color:var(--brand-primary)}
+.tag-sport{background:var(--brand-sport);color:var(--brand-primary)}
+.tag-dark{background:var(--brand-primary);color:#fff}
+.ph{font-size:11px;color:var(--muted);font-style:italic;margin-top:5px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 24px rgba(11,13,16,.09)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+
+/* ── REVISED: Premium brand wordmark next to logo ── */
+.nav-logo{display:flex;align-items:center;gap:11px;cursor:pointer}
+.nav-logo img{height:42px;width:auto;object-fit:contain;flex-shrink:0}
+.logo-fb{height:42px;width:42px;background:var(--brand-primary);border-radius:8px;display:none;align-items:center;justify-content:center;color:var(--brand-accent);font-size:15px;font-weight:800;flex-shrink:0}
+/* Wordmark container */
+.nav-wordmark{display:flex;flex-direction:column;line-height:1;gap:0;user-select:none}
+.nav-wm-top{display:flex;align-items:baseline;gap:5px}
+.nav-wm-m3{font-size:22px;font-weight:900;letter-spacing:-.025em;color:var(--brand-primary);font-family:var(--font-heading)}
+/* thin accent rule between rows */
+.nav-wm-rule{height:1.5px;background:linear-gradient(to right,var(--brand-accent),transparent);margin:2.5px 0;width:100%;border-radius:1px}
+.nav-wm-sub{font-size:7px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap;font-family:var(--font-heading)}
+
+/* Footer wordmark */
+.foot-logo-row{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.foot-logo img{height:38px;width:auto;object-fit:contain;filter:brightness(0) invert(1)}
+.foot-logo-fb{height:38px;width:38px;background:var(--brand-accent);border-radius:7px;display:none;align-items:center;justify-content:center;color:var(--brand-primary);font-weight:800;font-size:13px;flex-shrink:0}
+.foot-wordmark{display:flex;flex-direction:column;line-height:1;gap:0}
+.foot-wm-m3{font-size:20px;font-weight:900;letter-spacing:-.02em;color:#fff;font-family:var(--font-heading)}
+.foot-wm-rule{height:1.5px;background:linear-gradient(to right,var(--brand-accent),transparent);margin:2.5px 0;border-radius:1px;width:100%}
+.foot-wm-sub{font-size:6.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap;font-family:var(--font-heading)}
+/* ── end revised wordmark ── */
+
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--muted);transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--brand-primary)!important;color:#fff!important;padding:8px 18px;border-radius:7px;font-weight:600!important;transition:background .2s,transform .15s!important}
+.nav-cta:hover{background:#1c2333!important;transform:translateY(-1px)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.mob-menu{display:none;position:fixed;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:16px 24px;z-index:99;box-shadow:0 8px 28px rgba(11,13,16,.12)}
+.mob-menu.open{display:block}
+.mob-menu a{display:block;padding:11px 0;font-size:15px;font-weight:500;border-bottom:1px solid var(--border);color:var(--text)}
+.mob-menu a:last-child{border-bottom:none}
+
+/* BTN */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:13px 26px;border-radius:8px;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .2s;border:none;font-family:var(--font-body);white-space:nowrap}
+.btn-primary{background:var(--brand-primary);color:#fff}
+.btn-primary:hover{background:#1c2333;transform:translateY(-2px);box-shadow:0 8px 24px rgba(11,13,16,.2)}
+.btn-outline{background:transparent;color:var(--brand-primary);border:1.5px solid var(--brand-primary)}
+.btn-outline:hover{background:var(--brand-primary);color:#fff;transform:translateY(-2px)}
+.btn-gold{background:var(--brand-accent);color:var(--brand-primary)}
+.btn-gold:hover{background:#c9a24e;transform:translateY(-2px);box-shadow:0 8px 24px rgba(214,178,94,.3)}
+
+/* HERO */
+#hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;background:var(--surface)}
+.hero-left-bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--brand-accent),var(--brand-sport))}
+.hero-court{position:absolute;right:-20px;top:50%;transform:translateY(-50%);width:52%;max-width:660px;opacity:.055;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:600px}
+.hero-ew{display:flex;align-items:center;gap:12px;margin-bottom:26px;opacity:0;animation:fu .7s ease forwards .2s}
+.hero-ew-line{width:36px;height:2px;background:var(--brand-accent)}
+.hero-ew-txt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-accent)}
+.hero-title{font-size:clamp(34px,5.2vw,62px);font-weight:800;line-height:1.13;letter-spacing:-.02em;color:var(--brand-primary);margin-bottom:18px;opacity:0;animation:fu .7s ease forwards .35s}
+.hero-title em{font-style:normal;color:var(--brand-accent)}
+.hero-sub{font-size:clamp(14px,1.6vw,17px);color:var(--muted);line-height:1.75;margin-bottom:32px;opacity:0;animation:fu .7s ease forwards .5s;max-width:500px}
+.hero-pills{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:36px;opacity:0;animation:fu .7s ease forwards .6s}
+.pill{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500}
+.pill-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-sport);flex-shrink:0}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fu .7s ease forwards .75s}
+.hero-vis{position:absolute;right:0;top:0;bottom:0;width:46%;display:flex;align-items:center;justify-content:center;opacity:0;animation:fi 1.1s ease forwards .9s;pointer-events:none}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* TRUST */
+#trust{background:var(--brand-primary);padding:26px 0}
+.trust-row{display:flex;align-items:stretch;flex-wrap:wrap}
+.trust-item{flex:1;min-width:140px;text-align:center;padding:14px 20px;position:relative}
+.trust-item::after{content:'';position:absolute;right:0;top:18%;bottom:18%;width:1px;background:rgba(255,255,255,.1)}
+.trust-item:last-child::after{display:none}
+.trust-num{font-size:30px;font-weight:800;color:var(--brand-accent);line-height:1;letter-spacing:-.03em}
+.trust-lbl{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:4px;line-height:1.4}
+.trust-lbl strong{display:block;color:rgba(255,255,255,.88);font-weight:500}
+
+/* SECTION HDR */
+.sec-hdr{text-align:center;margin-bottom:52px}
+.sec-tag{margin-bottom:11px}
+.sec-title{font-size:clamp(26px,3.8vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--brand-primary)}
+.sec-title em{font-style:normal;color:var(--brand-accent)}
+.sec-sub{font-size:15px;color:var(--muted);margin-top:12px;max-width:540px;margin-left:auto;margin-right:auto;line-height:1.72}
+.sec-div{width:44px;height:3px;background:var(--brand-accent);margin:14px auto 0;border-radius:2px}
+
+/* PROGRAMS */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px}
+.prog-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:30px 26px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;box-shadow:var(--shadow-card)}
+.prog-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--card-top,var(--brand-accent));transition:height .3s}
+.prog-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(11,13,16,.14)}
+.prog-card:hover::before{height:6px}
+.prog-ico{width:46px;height:46px;border-radius:10px;background:var(--card-ico-bg,var(--surface-alt));display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:21px}
+.prog-aud{font-size:11px;font-weight:700;color:var(--brand-sport);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.prog-title{font-size:19px;font-weight:700;margin-bottom:8px;color:var(--brand-primary)}
+.prog-desc{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.prog-ul{list-style:none}
+.prog-ul li{font-size:13px;padding:3.5px 0;display:flex;gap:8px;align-items:flex-start;color:var(--text)}
+.prog-ul li::before{content:'—';color:var(--brand-accent);font-weight:700;flex-shrink:0}
+
+/* FOUNDER */
+.founder-layout{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:center}
+.founder-img-wrap{position:relative}
+.founder-frame{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;max-height:540px;background:var(--surface-alt)}
+.founder-frame img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.founder-fb{width:100%;height:100%;background:linear-gradient(135deg,var(--surface-alt),var(--border));display:flex;align-items:center;justify-content:center;font-size:80px;display:none}
+.founder-badge{position:absolute;bottom:-14px;right:-14px;background:var(--brand-primary);color:var(--brand-accent);padding:14px 18px;border-radius:12px;font-size:12px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 8px 24px rgba(11,13,16,.22)}
+.founder-badge-main{font-size:17px;display:block}
+.founder-accent{position:absolute;top:-10px;left:-10px;width:72px;height:72px;border:3px solid var(--brand-accent);border-radius:12px;z-index:-1}
+.founder-role{font-size:12px;font-weight:700;color:var(--brand-sport);letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+.founder-name{font-size:clamp(26px,3.2vw,38px);font-weight:800;letter-spacing:-.02em;color:var(--brand-primary);margin-bottom:18px;line-height:1.2}
+.founder-bio{font-size:14.5px;color:var(--muted);line-height:1.8;margin-bottom:26px}
+.founder-quote{background:var(--surface-alt);border-left:4px solid var(--brand-accent);padding:18px 22px;border-radius:0 8px 8px 0;margin-bottom:26px}
+.founder-quote p{font-size:14.5px;color:var(--text);line-height:1.72;font-style:italic}
+.founder-quote cite{font-size:12px;color:var(--muted);font-style:normal;margin-top:7px;display:block}
+.creds{display:flex;flex-wrap:wrap;gap:9px}
+.cred{background:var(--brand-primary);color:rgba(255,255,255,.8);padding:5px 13px;border-radius:100px;font-size:11.5px;font-weight:500}
+
+/* COACHES */
+.coach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.coach-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-card);transition:transform .3s,box-shadow .3s}
+.coach-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(11,13,16,.13)}
+.coach-photo{height:240px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.coach-photo::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top,rgba(11,13,16,.5),transparent)}
+.coach-info{padding:22px 24px 26px}
+.coach-name{font-size:19px;font-weight:700;color:var(--brand-primary);margin-bottom:3px}
+.coach-ttl{font-size:12px;color:var(--brand-sport);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:11px}
+.coach-bio{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.coach-tags{display:flex;flex-wrap:wrap;gap:7px}
+.ctag{font-size:11px;padding:4px 9px;background:var(--surface-alt);border:1px solid var(--border);border-radius:100px;color:var(--muted)}
+
+/* SCHEDULE */
+.sch-wrap{overflow-x:auto;border-radius:var(--radius-card);box-shadow:var(--shadow-card);border:1px solid var(--border)}
+table{width:100%;min-width:680px;border-collapse:collapse;background:var(--surface)}
+table th{background:var(--brand-primary);color:rgba(255,255,255,.9);padding:13px 14px;font-size:12.5px;font-weight:600;text-align:center;letter-spacing:.03em}
+table th:first-child{text-align:left;min-width:100px}
+table td{padding:11px 14px;font-size:12.5px;text-align:center;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.5}
+table td:first-child{text-align:left;font-weight:600;color:var(--brand-primary);background:var(--surface-alt);white-space:nowrap}
+table tr:last-child td{border-bottom:none}
+table tr:hover td{background:#f8f9fb}
+table tr:hover td:first-child{background:var(--surface-alt)}
+.ss{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11.5px;font-weight:500}
+.sy{background:rgba(45,212,191,.12);color:#0b7a72}
+.sa{background:rgba(214,178,94,.14);color:#7a5a14}
+.sp{background:rgba(11,13,16,.07);color:#2a3040}
+.sch-legend{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.leg-i{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.leg-d{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px;align-items:start}
+.price-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-card);padding:34px 26px;position:relative;transition:transform .3s,box-shadow .3s;box-shadow:var(--shadow-card)}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(11,13,16,.13)}
+.price-card.rec{background:var(--brand-primary);border-color:var(--brand-primary);transform:scale(1.03)}
+.price-card.rec:hover{transform:scale(1.03) translateY(-4px)}
+.rec-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--brand-accent);color:var(--brand-primary);padding:3px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.pname{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--brand-sport);margin-bottom:10px}
+.price-card.rec .pname{color:var(--brand-accent)}
+.pprice{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--brand-primary);margin-bottom:3px}
+.price-card.rec .pprice{color:#fff}
+.ppnote{font-size:11.5px;color:var(--muted);margin-bottom:18px;font-style:italic}
+.price-card.rec .ppnote{color:rgba(255,255,255,.5)}
+.pdiv{height:1px;background:var(--border);margin:18px 0}
+.price-card.rec .pdiv{background:rgba(255,255,255,.13)}
+.pf-list{list-style:none;margin-bottom:26px}
+.pf-list li{font-size:13.5px;padding:5.5px 0;display:flex;gap:9px;align-items:flex-start;color:var(--text)}
+.price-card.rec .pf-list li{color:rgba(255,255,255,.82)}
+.chk{color:var(--brand-sport);font-weight:700;flex-shrink:0;margin-top:1px}
+.price-card.rec .chk{color:var(--brand-accent)}
+.price-card .btn-primary{width:100%;justify-content:center}
+.price-card.rec .btn-primary{background:var(--brand-accent);color:var(--brand-primary)}
+.price-card.rec .btn-primary:hover{background:#c9a24e}
+
+/* OUTCOMES */
+.out-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.path-item{display:flex;gap:18px;position:relative}
+.path-item:not(:last-child)::after{content:'';position:absolute;left:18px;top:42px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--brand-accent),var(--brand-sport))}
+.path-num{width:38px;height:38px;border-radius:50%;background:var(--brand-primary);color:var(--brand-accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px}
+.path-body{padding-bottom:32px;flex:1}
+.path-stg{font-size:11px;font-weight:700;color:var(--brand-sport);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.path-ttl{font-size:16px;font-weight:700;color:var(--brand-primary);margin-bottom:5px}
+.path-desc{font-size:13.5px;color:var(--muted);line-height:1.68}
+.out-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.osc{background:var(--surface);border-radius:var(--radius-card);padding:24px 22px;box-shadow:var(--shadow-card);border:1px solid var(--border);transition:transform .3s,box-shadow .3s}
+.osc:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(11,13,16,.12)}
+.osc-num{font-size:34px;font-weight:800;color:var(--brand-accent);letter-spacing:-.02em;line-height:1;margin-bottom:7px}
+.osc-lbl{font-size:13.5px;color:var(--brand-primary);font-weight:600;line-height:1.4;margin-bottom:3px}
+.osc-note{font-size:11.5px;color:var(--muted)}
+.testi{grid-column:span 2;background:var(--surface);border-radius:var(--radius-card);padding:22px;box-shadow:var(--shadow-card);border:1px solid var(--border);border-left:4px solid var(--brand-accent)}
+.testi p{font-size:13.5px;color:var(--text);line-height:1.72;font-style:italic;margin-bottom:10px}
+.testi-attr{font-size:12px;color:var(--muted)}
+
+/* FAQ */
+.faq-list{max-width:740px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:21px 0;background:none;border:none;cursor:pointer;text-align:left;font-family:var(--font-body);font-size:15.5px;font-weight:600;color:var(--brand-primary);gap:14px;transition:color .2s}
+.faq-q:hover{color:var(--brand-accent)}
+.faq-q.open{color:var(--brand-accent)}
+.faq-ico{width:28px;height:28px;border:1.5px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;transition:all .3s;color:var(--muted)}
+.faq-q.open .faq-ico{background:var(--brand-accent);border-color:var(--brand-accent);color:var(--brand-primary);transform:rotate(45deg)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-ans.open{max-height:320px}
+.faq-ans-in{padding:0 0 20px;font-size:14.5px;color:var(--muted);line-height:1.78}
+
+/* REGISTER */
+.reg-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
+.reg-ttl{font-size:clamp(24px,3.2vw,38px);font-weight:800;letter-spacing:-.02em;color:var(--brand-primary);line-height:1.25;margin-bottom:14px}
+.reg-ttl em{font-style:normal;color:var(--brand-accent)}
+.reg-sub{font-size:14.5px;color:var(--muted);line-height:1.73;margin-bottom:24px}
+.reg-bens{list-style:none}
+.reg-bens li{padding:8px 0;font-size:13.5px;display:flex;gap:9px;align-items:flex-start;color:var(--text);border-bottom:1px solid var(--border)}
+.reg-bens li:last-child{border-bottom:none}
+.ben-chk{color:var(--brand-sport);font-weight:700;flex-shrink:0}
+.form-card{background:var(--surface);border-radius:16px;padding:38px 34px;box-shadow:0 8px 40px rgba(11,13,16,.1);border:1px solid var(--border)}
+.form-ttl{font-size:21px;font-weight:700;color:var(--brand-primary);margin-bottom:3px}
+.form-sttl{font-size:13px;color:var(--muted);margin-bottom:26px}
+.fg{margin-bottom:18px}
+.flbl{display:block;font-size:12.5px;font-weight:600;color:var(--brand-primary);margin-bottom:5px}
+.fctrl{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:8px;font-size:13.5px;font-family:var(--font-body);color:var(--text);background:var(--surface);transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none}
+.fctrl:focus{border-color:var(--brand-sport);box-shadow:0 0 0 3px rgba(45,212,191,.14)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fsub{width:100%;margin-top:6px;padding:14px;font-size:14.5px;justify-content:center}
+.fdis{text-align:center;font-size:11.5px;color:var(--muted);margin-top:10px}
+.form-ok{display:none;text-align:center;padding:28px 12px}
+.form-ok.show{display:block}
+.ok-ico{width:54px;height:54px;border-radius:50%;background:rgba(45,212,191,.12);color:var(--brand-sport);font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.ok-ttl{font-size:20px;font-weight:700;color:var(--brand-primary);margin-bottom:7px}
+.ok-note{font-size:13.5px;color:var(--muted);line-height:1.65}
+.ok-badge{display:inline-block;margin-top:14px;background:var(--surface-alt);border:1px solid var(--border);padding:5px 14px;border-radius:100px;font-size:11.5px;color:var(--muted);font-style:italic}
+
+/* FOOTER */
+footer{background:var(--brand-primary);color:rgba(255,255,255,.65);padding:58px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.foot-tag{font-size:13.5px;line-height:1.7;margin-bottom:18px}
+.foot-social{display:flex;gap:10px}
+.soc-btn{width:34px;height:34px;border-radius:7px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:15px;transition:background .2s;cursor:pointer}
+.soc-btn:hover{background:rgba(255,255,255,.16)}
+.foot-hdr{color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.foot-links{list-style:none}
+.foot-links li{margin-bottom:9px}
+.foot-links a{font-size:13.5px;color:rgba(255,255,255,.58);transition:color .2s}
+.foot-links a:hover{color:var(--brand-accent)}
+.foot-ci{font-size:13.5px;margin-bottom:9px;display:flex;gap:7px;align-items:flex-start}
+.foot-cl{color:var(--brand-accent);font-weight:700;flex-shrink:0;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.foot-bot{border-top:1px solid rgba(255,255,255,.09);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-copy{font-size:12.5px;color:rgba(255,255,255,.38)}
+.foot-proto{font-size:11.5px;color:rgba(255,255,255,.28);font-style:italic}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  :root{--space-section:60px}
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .hero-vis{display:none}
+  #hero{min-height:auto;padding:72px 0 52px}
+  .founder-layout{grid-template-columns:1fr;gap:36px}
+  .founder-frame{aspect-ratio:4/3;max-height:340px}
+  .founder-badge{bottom:-10px;right:10px}
+  .out-layout{grid-template-columns:1fr;gap:44px}
+  .reg-layout{grid-template-columns:1fr;gap:36px}
+  .frow{grid-template-columns:1fr}
+  .price-card.rec{transform:scale(1)}
+  .price-card.rec:hover{transform:translateY(-4px)}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .foot-bot{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .trust-row{flex-direction:column}
+  .trust-item::after{display:none}
+  .trust-item{border-bottom:1px solid rgba(255,255,255,.09)}
+  .foot-grid{grid-template-columns:1fr}
+  .form-card{padding:26px 18px}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .out-stats{grid-template-columns:1fr}
+  .testi{grid-column:span 1}
+  .nav-wm-m3{font-size:18px}
+  .nav-wm-sub{font-size:6px;letter-spacing:.16em}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav" role="navigation" aria-label="主导航">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="M3 Badminton Academy 首页">
+        <img data-ds-asset-slot="logo"
+          src="assets/01-m3_logo.jpg"
+          alt="M3 Badminton Academy Logo"
+          onerror="this.style.display='none';document.getElementById('nl-fb').style.display='flex'">
+        <span id="nl-fb" class="logo-fb">M3</span>
+        <!-- Revised premium wordmark -->
+        <span class="nav-wordmark" data-ds-editable="nav-brand-name">
+          <span class="nav-wm-top">
+            <span class="nav-wm-m3">M3</span>
+          </span>
+          <span class="nav-wm-rule"></span>
+          <span class="nav-wm-sub">Badminton&nbsp;Academy</span>
+        </span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#programs">课程</a></li>
+        <li><a href="#founder">创始人</a></li>
+        <li><a href="#coaches">教练团队</a></li>
+        <li><a href="#schedule">时间表</a></li>
+        <li><a href="#pricing">价格</a></li>
+        <li><a href="#outcomes">成果</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#register" class="nav-cta">立即报名</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-btn" aria-label="打开菜单" onclick="toggleMob()" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mob-menu" id="mob-menu" role="dialog" aria-label="移动端菜单">
+  <a href="#programs" onclick="closeMob()">课程介绍</a>
+  <a href="#founder" onclick="closeMob()">创始人</a>
+  <a href="#coaches" onclick="closeMob()">教练团队</a>
+  <a href="#schedule" onclick="closeMob()">时间表</a>
+  <a href="#pricing" onclick="closeMob()">价格套餐</a>
+  <a href="#outcomes" onclick="closeMob()">学生成果</a>
+  <a href="#faq" onclick="closeMob()">常见问题</a>
+  <a href="#register" onclick="closeMob()" style="color:var(--brand-accent);font-weight:700;">立即报名 →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" data-ds-section="hero" role="banner">
+  <div class="hero-left-bar" aria-hidden="true"></div>
+  <!-- Court SVG bg -->
+  <svg class="hero-court" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="10" y="10" width="480" height="380" stroke="#0B0D10" stroke-width="2.5"/>
+    <line x1="10" y1="200" x2="490" y2="200" stroke="#0B0D10" stroke-width="2"/>
+    <rect x="80" y="10" width="340" height="380" stroke="#0B0D10" stroke-width="1.5"/>
+    <line x1="250" y1="10" x2="250" y2="390" stroke="#0B0D10" stroke-width="1.5"/>
+    <line x1="10" y1="135" x2="490" y2="135" stroke="#0B0D10" stroke-width="1"/>
+    <line x1="10" y1="265" x2="490" y2="265" stroke="#0B0D10" stroke-width="1"/>
+    <circle cx="250" cy="200" r="7" stroke="#0B0D10" stroke-width="1.5" fill="none"/>
+    <path d="M70 360 Q240 35 435 310" stroke="#D6B25E" stroke-width="2.5" stroke-dasharray="9 7" fill="none"/>
+    <circle cx="435" cy="310" r="7" fill="#D6B25E"/>
+    <path d="M430 304 L435 292 L440 304" stroke="#D6B25E" stroke-width="1.5" fill="none"/>
+    <circle cx="70" cy="360" r="4" fill="#2DD4BF" opacity=".7"/>
+  </svg>
+  <!-- Desktop decorative right panel -->
+  <div class="hero-vis" aria-hidden="true">
+    <svg width="420" height="420" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="210" cy="210" r="200" stroke="#E8ECEF" stroke-width="1.5"/>
+      <circle cx="210" cy="210" r="140" stroke="#E8ECEF" stroke-width="1"/>
+      <circle cx="210" cy="210" r="80" stroke="#D6B25E" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <line x1="10" y1="210" x2="410" y2="210" stroke="#E8ECEF" stroke-width="1"/>
+      <line x1="210" y1="10" x2="210" y2="410" stroke="#E8ECEF" stroke-width="1"/>
+      <path d="M 60 360 Q 210 60 360 340" stroke="#D6B25E" stroke-width="2" stroke-dasharray="10 8" fill="none" opacity=".7"/>
+      <path d="M 80 80 Q 300 200 340 380" stroke="#2DD4BF" stroke-width="1.5" stroke-dasharray="7 6" fill="none" opacity=".5"/>
+      <circle cx="210" cy="210" r="36" fill="#0B0D10"/>
+      <text x="210" y="218" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#D6B25E">M3</text>
+      <line x1="60" y1="180" x2="100" y2="180" stroke="#D6B25E" stroke-width="2" opacity=".4"/>
+      <line x1="60" y1="192" x2="90" y2="192" stroke="#D6B25E" stroke-width="1.5" opacity=".25"/>
+      <line x1="320" y1="228" x2="360" y2="228" stroke="#2DD4BF" stroke-width="2" opacity=".4"/>
+      <line x1="330" y1="240" x2="360" y2="240" stroke="#2DD4BF" stroke-width="1.5" opacity=".25"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-ew">
+        <div class="hero-ew-line"></div>
+        <span class="hero-ew-txt">专业羽毛球训练学院</span>
+      </div>
+      <h1 class="hero-title" data-ds-editable="hero-title">
+        从第一拍开始，<br>建立真正的<em>羽毛球基础</em>
+      </h1>
+      <p class="hero-sub" data-ds-editable="hero-subtitle">
+        M3 Badminton Academy — 系统化训练体系，从基础动作到比赛意识。<br>
+        专为青少年学员、成人初学者及进阶选手量身设计。
+      </p>
+      <div class="hero-pills">
+        <div class="pill"><span class="pill-dot"></span><span>技术基础扎实</span></div>
+        <div class="pill"><span class="pill-dot"></span><span>身体协调强化</span></div>
+        <div class="pill"><span class="pill-dot"></span><span>比赛思维培养</span></div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#register" class="btn btn-primary" data-ds-editable="primary-cta">预约体验课</a>
+        <a href="#programs" class="btn btn-outline" data-ds-editable="secondary-cta">了解课程详情</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section id="trust" data-ds-section="trust-bar" aria-label="学院数据亮点">
+  <div class="container">
+    <div class="trust-row">
+      <div class="trust-item reveal">
+        <div class="trust-num">200<sup style="font-size:17px">+</sup></div>
+        <div class="trust-lbl"><strong>在籍学员</strong>示例数据 / 待确认</div>
+      </div>
+      <div class="trust-item reveal d1">
+        <div class="trust-num">20<sup style="font-size:17px">+</sup></div>
+        <div class="trust-lbl"><strong>每周训练时段</strong>示例数据 / 待确认</div>
+      </div>
+      <div class="trust-item reveal d2">
+        <div class="trust-num">5<sup style="font-size:17px">+</sup></div>
+        <div class="trust-lbl"><strong>专业教练</strong>示例数据 / 待确认</div>
+      </div>
+      <div class="trust-item reveal d3">
+        <div class="trust-num">4</div>
+        <div class="trust-lbl"><strong>课程类别</strong>示例数据 / 待确认</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" data-ds-section="programs" class="section">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="sec-tag"><span class="tag tag-gold">课程介绍</span></div>
+      <h2 class="sec-title">为每个阶段，<em>设计专属训练</em></h2>
+      <p class="sec-sub">从零基础入门到进阶竞技，我们提供覆盖全阶段的系统化课程体系。</p>
+      <div class="sec-div"></div>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card reveal" style="--card-top:var(--brand-sport);--card-ico-bg:rgba(45,212,191,.1)">
+        <div class="prog-ico">🏸</div>
+        <div class="prog-aud">青少年 · 6–12 岁</div>
+        <h3 class="prog-title" data-ds-editable="program-card-1-title">青少年基础班</h3>
+        <p class="prog-desc">以游戏化教学为核心，培养儿童基础握拍、步伐移动与协调能力，激发对羽毛球运动的兴趣与自信。</p>
+        <ul class="prog-ul">
+          <li>基础握拍与发力动作建立</li>
+          <li>步伐移动与场地意识</li>
+          <li>游戏化教学，寓学于乐</li>
+          <li>小班制，每班 6–8 人</li>
+        </ul>
+        <p class="ph">⚠ 示例课程结构 / 待确认</p>
+      </div>
+      <div class="prog-card reveal d1" style="--card-top:var(--brand-accent);--card-ico-bg:rgba(214,178,94,.1)">
+        <div class="prog-ico">⚡</div>
+        <div class="prog-aud">青少年 · 12–18 岁</div>
+        <h3 class="prog-title" data-ds-editable="program-card-2-title">青少年进阶训练班</h3>
+        <p class="prog-desc">系统强化技术动作、战术思维与体能，为参与校队选拔或正式比赛做好充分准备。</p>
+        <ul class="prog-ul">
+          <li>正手/反手进攻技术强化</li>
+          <li>单打/双打战术训练</li>
+          <li>体能与爆发力专项训练</li>
+          <li>模拟比赛与技术分析</li>
+        </ul>
+        <p class="ph">⚠ 示例课程结构 / 待确认</p>
+      </div>
+      <div class="prog-card reveal d2" style="--card-top:#7c3aed;--card-ico-bg:rgba(124,58,237,.07)">
+        <div class="prog-ico">🌱</div>
+        <div class="prog-aud">成人 · 零基础</div>
+        <h3 class="prog-title" data-ds-editable="program-card-3-title">成人零基础班</h3>
+        <p class="prog-desc">为从未接触羽毛球的成人设计，节奏轻松内容扎实，让您从第一课起建立正确的技术习惯。</p>
+        <ul class="prog-ul">
+          <li>零压力轻松入门环境</li>
+          <li>正确动作习惯从头建立</li>
+          <li>兼顾运动健身与乐趣</li>
+          <li>同水平学员共同进步</li>
+        </ul>
+        <p class="ph">⚠ 示例课程结构 / 待确认</p>
+      </div>
+      <div class="prog-card reveal d3" style="--card-top:var(--brand-primary);--card-ico-bg:rgba(11,13,16,.06)">
+        <div class="prog-ico">🎯</div>
+        <div class="prog-aud">全年龄段</div>
+        <h3 class="prog-title" data-ds-editable="program-card-4-title">私教 / 小组强化课</h3>
+        <p class="prog-desc">一对一或精英小组私教，针对个人弱点精准突破，适合有特定提升目标或备战比赛的学员。</p>
+        <ul class="prog-ul">
+          <li>个性化训练计划定制</li>
+          <li>教练专注单人指导</li>
+          <li>灵活时间预约安排</li>
+          <li>快速针对性技术提升</li>
+        </ul>
+        <p class="ph">⚠ 示例课程结构 / 待确认</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder" data-ds-section="founder" class="section section-alt">
+  <div class="container">
+    <div class="founder-layout">
+      <div class="founder-img-wrap reveal">
+        <div class="founder-frame">
+          <img data-ds-asset-slot="founder-photo"
+            src="assets/02-founder_m3.jpg"
+            alt="M3 Badminton Academy 创始人（示例占位）"
+            onerror="this.style.display='none';document.getElementById('ff-fb').style.display='flex'">
+          <div id="ff-fb" class="founder-fb">👤</div>
+        </div>
+        <div class="founder-badge">
+          <span class="founder-badge-main">M3</span>
+          创始人
+        </div>
+        <div class="founder-accent"></div>
+      </div>
+      <div class="reveal d2">
+        <div class="founder-role">Academy Founder</div>
+        <h2 class="founder-name" data-ds-editable="founder-name">创始人（姓名待确认）</h2>
+        <p class="founder-bio">
+          M3 Badminton Academy 由一位对羽毛球运动充满热忱的教练创立。创始人深信系统化训练与因材施教是学员进步的核心关键。
+          <span class="ph" style="margin-top:6px;display:block">⚠ 以下为示例文案，实际履历请由客户提供确认：具备多年专业执教经验，致力于帮助不同年龄层学员系统建立羽毛球技能，从零基础直至具备竞技水平。</span>
+        </p>
+        <div class="founder-quote">
+          <p>「好的羽毛球训练，不只是教动作——更是帮助每一位学员找到自己在球场上的节奏与自信。」</p>
+          <cite>— 示例语录 / 待创始人提供真实内容</cite>
+        </div>
+        <div class="creds">
+          <span class="cred">示例：专业教练资质</span>
+          <span class="cred">示例：XX 年执教经验</span>
+          <span class="cred">示例：青少年培训认证</span>
+          <span class="cred">待确认</span>
+        </div>
+        <p class="ph" style="margin-top:14px">⚠ 所有资历标注均为示例/待确认，请客户提供真实信息后更新。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section id="coaches" data-ds-section="coaches" class="section">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="sec-tag"><span class="tag tag-sport">教练团队</span></div>
+      <h2 class="sec-title">专业教练，<em>全程陪伴成长</em></h2>
+      <p class="sec-sub">每位教练都拥有丰富的执教经验，致力于为每位学员提供针对性、高质量的训练指导。</p>
+      <div class="sec-div"></div>
+      <p class="ph" style="margin-top:11px;font-size:13px">⚠ 以下教练卡片为示例占位内容，实际教练资料请由客户提供确认。</p>
+    </div>
+    <div class="coach-grid">
+      <div class="coach-card reveal" data-ds-editable="coach-card-1">
+        <div class="coach-photo" data-ds-asset-slot="coach-photo-1" style="background:linear-gradient(135deg,#1a1f2e,#2a3040)">
+          <span style="font-size:56px;z-index:1;position:relative">👨‍🏫</span>
+        </div>
+        <div class="coach-info">
+          <div class="coach-name">示例教练 A（待确认）</div>
+          <div class="coach-ttl">主教练 · 青少年组</div>
+          <p class="coach-bio">擅长青少年技术启蒙与进阶训练，教学风格耐心细致，善于根据不同学员特点调整训练方案。<span class="ph">（示例简介 / 待确认）</span></p>
+          <div class="coach-tags">
+            <span class="ctag">示例：专业资质</span>
+            <span class="ctag">示例：青少年培训</span>
+            <span class="ctag">示例：技战术分析</span>
+          </div>
+        </div>
+      </div>
+      <div class="coach-card reveal d1" data-ds-editable="coach-card-2">
+        <div class="coach-photo" data-ds-asset-slot="coach-photo-2" style="background:linear-gradient(135deg,#1a3040,#0f2030)">
+          <span style="font-size:56px;z-index:1;position:relative">👩‍🏫</span>
+        </div>
+        <div class="coach-info">
+          <div class="coach-name">示例教练 B（待确认）</div>
+          <div class="coach-ttl">副教练 · 成人组</div>
+          <p class="coach-bio">专注成人及零基础学员教学，注重基础动作的正确性，帮助成人在轻松氛围中建立稳定技术体系。<span class="ph">（示例简介 / 待确认）</span></p>
+          <div class="coach-tags">
+            <span class="ctag">示例：成人教学</span>
+            <span class="ctag">示例：零基础友好</span>
+            <span class="ctag">示例：体能训练</span>
+          </div>
+        </div>
+      </div>
+      <div class="coach-card reveal d2" data-ds-editable="coach-card-3">
+        <div class="coach-photo" data-ds-asset-slot="coach-photo-3" style="background:linear-gradient(135deg,#2a1f10,#1a1408)">
+          <span style="font-size:56px;z-index:1;position:relative">🏆</span>
+        </div>
+        <div class="coach-info">
+          <div class="coach-name">示例教练 C（待确认）</div>
+          <div class="coach-ttl">竞技顾问 · 进阶班</div>
+          <p class="coach-bio">负责进阶竞技方向的战术训练与比赛备战，帮助有目标的学员系统提升单双打技战术水平。<span class="ph">（示例简介 / 待确认）</span></p>
+          <div class="coach-tags">
+            <span class="ctag">示例：竞技培训</span>
+            <span class="ctag">示例：比赛备战</span>
+            <span class="ctag">示例：战术分析</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" data-ds-section="schedule" class="section section-alt">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="sec-tag"><span class="tag tag-dark">课程时间表</span></div>
+      <h2 class="sec-title">每周训练安排，<em>灵活选择</em></h2>
+      <p class="sec-sub">多时段、多课程类别，方便家长和学员按需选择最合适的训练时间。</p>
+      <div class="sec-div"></div>
+      <p class="ph" style="margin-top:11px;font-size:13px">⚠ 以下为示例时间表，实际课表以学院最新安排为准（待确认）。</p>
+    </div>
+    <div class="sch-wrap reveal">
+      <table role="table" aria-label="每周课程时间表（示例）">
+        <thead>
+          <tr>
+            <th scope="col">时段</th>
+            <th scope="col">周一</th>
+            <th scope="col">周二</th>
+            <th scope="col">周三</th>
+            <th scope="col">周四</th>
+            <th scope="col">周五</th>
+            <th scope="col">周六</th>
+            <th scope="col">周日</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>09:00–10:30</td>
+            <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+            <td><span class="ss sy">青少年基础</span></td>
+            <td><span class="ss sa">成人零基础</span></td>
+          </tr>
+          <tr>
+            <td>10:30–12:00</td>
+            <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+            <td><span class="ss sy">青少年进阶</span></td>
+            <td><span class="ss sy">青少年基础</span></td>
+          </tr>
+          <tr>
+            <td>15:00–16:30</td>
+            <td><span class="ss sy">青少年基础</span></td>
+            <td>—</td>
+            <td><span class="ss sy">青少年基础</span></td>
+            <td>—</td>
+            <td><span class="ss sy">青少年基础</span></td>
+            <td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>16:30–18:00</td>
+            <td><span class="ss sy">青少年进阶</span></td>
+            <td>—</td>
+            <td><span class="ss sy">青少年进阶</span></td>
+            <td>—</td>
+            <td><span class="ss sy">青少年进阶</span></td>
+            <td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>19:00–20:30</td>
+            <td><span class="ss sa">成人零基础</span></td>
+            <td><span class="ss sa">成人零基础</span></td>
+            <td><span class="ss sa">成人零基础</span></td>
+            <td><span class="ss sa">成人零基础</span></td>
+            <td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>20:30–22:00</td>
+            <td><span class="ss sp">私教（预约）</span></td>
+            <td><span class="ss sp">私教（预约）</span></td>
+            <td><span class="ss sp">私教（预约）</span></td>
+            <td><span class="ss sp">私教（预约）</span></td>
+            <td><span class="ss sp">私教（预约）</span></td>
+            <td><span class="ss sp">私教（预约）</span></td>
+            <td><span class="ss sp">私教（预约）</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sch-legend reveal">
+      <div class="leg-i"><div class="leg-d" style="background:rgba(45,212,191,.4)"></div>青少年课程</div>
+      <div class="leg-i"><div class="leg-d" style="background:rgba(214,178,94,.4)"></div>成人课程</div>
+      <div class="leg-i"><div class="leg-d" style="background:rgba(11,13,16,.2)"></div>私教（需预约）</div>
+      <div class="leg-i" style="font-style:italic;font-size:12px;color:var(--muted)">⚠ 示例时间表 / 具体安排以学院通知为准</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" data-ds-section="pricing" class="section">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="sec-tag"><span class="tag tag-gold">价格套餐</span></div>
+      <h2 class="sec-title">选择适合您的<em>训练套餐</em></h2>
+      <p class="sec-sub">从体验课到长期训练计划，灵活满足不同需求。请联系学院获取最新正式报价。</p>
+      <div class="sec-div"></div>
+      <p class="ph" style="margin-top:11px;font-size:13px">⚠ 以下所有价格均为示例价格 / 待确认，不代表实际收费标准。</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal" data-ds-editable="pricing-card-1">
+        <div class="pname">体验课</div>
+        <div class="pprice" data-ds-editable="pricing-card-1-price">$XX</div>
+        <div class="ppnote">示例价格 / 待确认 · 单次体验</div>
+        <div class="pdiv"></div>
+        <ul class="pf-list">
+          <li><span class="chk">✓</span>1 节 90 分钟体验课</li>
+          <li><span class="chk">✓</span>专业教练一对一水平评估</li>
+          <li><span class="chk">✓</span>学院设施免费使用</li>
+          <li><span class="chk">✓</span>球拍可借用</li>
+          <li><span class="chk">✓</span>课后个性化训练建议</li>
+        </ul>
+        <a href="#register" class="btn btn-primary">预约体验</a>
+      </div>
+      <div class="price-card rec reveal d1" data-ds-editable="pricing-card-2">
+        <div class="rec-badge">推荐套餐</div>
+        <div class="pname">月度小组课</div>
+        <div class="pprice" data-ds-editable="pricing-card-2-price">$XXX</div>
+        <div class="ppnote">示例价格 / 待确认 · 每月</div>
+        <div class="pdiv"></div>
+        <ul class="pf-list">
+          <li><span class="chk">✓</span>每月 8 节小组课</li>
+          <li><span class="chk">✓</span>6–8 人精英小班制</li>
+          <li><span class="chk">✓</span>阶段性进度评估报告</li>
+          <li><span class="chk">✓</span>可选青少年/成人班</li>
+          <li><span class="chk">✓</span>请假可申请补课</li>
+        </ul>
+        <a href="#register" class="btn btn-primary">立即报名</a>
+      </div>
+      <div class="price-card reveal d2" data-ds-editable="pricing-card-3">
+        <div class="pname">进阶训练套餐</div>
+        <div class="pprice" data-ds-editable="pricing-card-3-price">$XXX</div>
+        <div class="ppnote">示例价格 / 待确认 · 每月</div>
+        <div class="pdiv"></div>
+        <ul class="pf-list">
+          <li><span class="chk">✓</span>每月 12 节进阶训练课</li>
+          <li><span class="chk">✓</span>技战术系统化训练</li>
+          <li><span class="chk">✓</span>月度视频技术分析</li>
+          <li><span class="chk">✓</span>比赛备战专项支持</li>
+          <li><span class="chk">✓</span>优先排课权</li>
+        </ul>
+        <a href="#register" class="btn btn-primary">了解详情</a>
+      </div>
+      <div class="price-card reveal d3" data-ds-editable="pricing-card-4">
+        <div class="pname">私教强化课</div>
+        <div class="pprice" data-ds-editable="pricing-card-4-price">$XXX</div>
+        <div class="ppnote">示例价格 / 待确认 · 每节</div>
+        <div class="pdiv"></div>
+        <ul class="pf-list">
+          <li><span class="chk">✓</span>一对一专属指导</li>
+          <li><span class="chk">✓</span>个性化训练计划定制</li>
+          <li><span class="chk">✓</span>弱点针对性精准突破</li>
+          <li><span class="chk">✓</span>灵活时间预约安排</li>
+          <li><span class="chk">✓</span>课后总结与书面建议</li>
+        </ul>
+        <a href="#register" class="btn btn-primary">预约私教</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes" data-ds-section="outcomes" class="section section-alt">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="sec-tag"><span class="tag tag-sport">学员成果</span></div>
+      <h2 class="sec-title">清晰成长路径，<em>看得见的进步</em></h2>
+      <p class="sec-sub">我们相信进步应当系统化、可衡量。以下为典型学员成长路径，供参考。</p>
+      <div class="sec-div"></div>
+      <p class="ph" style="margin-top:11px;font-size:13px">⚠ 以下均为示例成果，不代表真实比赛成绩或保证结果。</p>
+    </div>
+    <div class="out-layout">
+      <div>
+        <div class="path-item">
+          <div class="path-num">1</div>
+          <div class="path-body reveal">
+            <div class="path-stg">第 1–4 周</div>
+            <div class="path-ttl">基础动作建立</div>
+            <p class="path-desc">掌握正确握拍方式，建立基础发球与正手击球动作，熟悉场地规则与步伐移动节奏。<span class="ph">（示例成果）</span></p>
+          </div>
+        </div>
+        <div class="path-item">
+          <div class="path-num">2</div>
+          <div class="path-body reveal d1">
+            <div class="path-stg">第 1–3 个月</div>
+            <div class="path-ttl">稳定多拍回合</div>
+            <p class="path-desc">实现连续对拍 10 板以上，正反手动作趋于稳定，开始掌握吊球与推球基础技术。<span class="ph">（示例成果）</span></p>
+          </div>
+        </div>
+        <div class="path-item">
+          <div class="path-num">3</div>
+          <div class="path-body reveal d2">
+            <div class="path-stg">第 3–6 个月</div>
+            <div class="path-ttl">战术意识萌芽</div>
+            <p class="path-desc">开始理解单打、双打基础站位与轮转逻辑，能在模拟比赛中有意识运用所学技术。<span class="ph">（示例成果）</span></p>
+          </div>
+        </div>
+        <div class="path-item">
+          <div class="path-num">4</div>
+          <div class="path-body reveal d3">
+            <div class="path-stg">6 个月以上</div>
+            <div class="path-ttl">具备参赛基础能力</div>
+            <p class="path-desc">技术趋于成熟，可参与内部对抗赛或初级俱乐部赛事；部分学员可为校队选拔做准备。<span class="ph">（示例成果）</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="out-stats reveal d1">
+        <div class="osc">
+          <div class="osc-num">90%</div>
+          <div class="osc-lbl">坚持训练 3 个月以上</div>
+          <div class="osc-note">示例数据 / 待确认</div>
+        </div>
+        <div class="osc">
+          <div class="osc-num">8周</div>
+          <div class="osc-lbl">零基础到稳定对拍</div>
+          <div class="osc-note">示例周期 / 待确认</div>
+        </div>
+        <div class="osc">
+          <div class="osc-num">4–6</div>
+          <div class="osc-lbl">小班每组最大人数</div>
+          <div class="osc-note">示例人数 / 待确认</div>
+        </div>
+        <div class="osc">
+          <div class="osc-num">★4.9</div>
+          <div class="osc-lbl">家长满意度评分</div>
+          <div class="osc-note">示例评分 / 待确认</div>
+        </div>
+        <div class="testi">
+          <p>「孩子从完全不会到能和同学打球，只用了两个月。教练很有耐心，孩子非常喜欢这里。」</p>
+          <div class="testi-attr">— 家长 A｜<em style="color:var(--brand-sport)">示例评价 / 非真实姓名，待确认</em></div>
+        </div>
+        <div class="testi" style="border-left-color:var(--brand-sport)">
+          <p>「作为完全零基础的成年人，在这里找到了属于自己的节奏。教练从不催促，进步很扎实。」</p>
+          <div class="testi-attr">— 成人学员 B｜<em style="color:var(--brand-sport)">示例评价 / 非真实姓名，待确认</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" data-ds-section="faq" class="section">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="sec-tag"><span class="tag tag-gold">常见问题</span></div>
+      <h2 class="sec-title">您可能想<em>了解的问题</em></h2>
+      <div class="sec-div"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" data-ds-editable="faq-1-question" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>适合什么年龄段报名？</span><span class="faq-ico">+</span>
+        </button>
+        <div class="faq-ans" role="region"><div class="faq-ans-in">我们的课程覆盖 6 岁以上各年龄段。青少年基础班适合 6–12 岁，进阶班适合 12–18 岁，成人零基础班适合 18 岁以上。如有特殊年龄或水平情况，欢迎联系我们免费评估。<span class="ph">（示例回答 / 待确认）</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-ds-editable="faq-2-question" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>完全零基础可以报名吗？</span><span class="faq-ico">+</span>
+        </button>
+        <div class="faq-ans" role="region"><div class="faq-ans-in">完全可以！我们专门设有青少年基础班和成人零基础班，从最基础的握拍、发球和步伐开始，无需任何基础即可加入。教练擅长帮助初学者建立正确的技术习惯。<span class="ph">（示例回答 / 待确认）</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-ds-editable="faq-3-question" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>需要自备球拍和球鞋吗？</span><span class="faq-ico">+</span>
+        </button>
+        <div class="faq-ans" role="region"><div class="faq-ans-in">体验课期间可免费借用学院球拍。正式报名后建议自备球拍和专业羽毛球鞋，以提升训练效果并保护脚踝。我们也可以为您提供装备选购建议。<span class="ph">（示例回答 / 待确认）</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-ds-editable="faq-4-question" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>可以先试课再决定是否报名吗？</span><span class="faq-ico">+</span>
+        </button>
+        <div class="faq-ans" role="region"><div class="faq-ans-in">当然！我们提供单次体验课，让学员和家长在做出长期承诺前充分了解我们的教学风格与训练环境。体验后教练会提供个性化课程建议。<span class="ph">（示例回答 / 待确认）</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-ds-editable="faq-5-question" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>付款方式有哪些？是否支持月付？</span><span class="faq-ico">+</span>
+        </button>
+        <div class="faq-ans" role="region"><div class="faq-ans-in">我们支持按月缴费，也提供学期套餐优惠。具体付款方式（现金、银行转账、线上支付等）请联系学院咨询。<span class="ph">（示例回答 / 实际付款方式待客户确认）</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-ds-editable="faq-6-question" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>如果临时请假，可以补课吗？</span><span class="faq-ico">+</span>
+        </button>
+        <div class="faq-ans" role="region"><div class="faq-ans-in">月度小组课套餐支持有限次数的补课申请，请提前通知教练或行政人员安排。具体补课政策请向学院咨询确认。<span class="ph">（示例政策 / 待确认）</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-ds-editable="faq-7-question" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>训练场地在哪里？交通/停车方便吗？</span><span class="faq-ico">+</span>
+        </button>
+        <div class="faq-ans" role="region"><div class="faq-ans-in">学院地址暂为占位信息，具体地址请通过联系方式查询。场地配套停车设施，详情待学院确认后更新。<span class="ph">（地址及停车信息为 placeholder / 待客户提供真实资料）</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER CTA -->
+<section id="register" data-ds-section="cta" class="section section-alt">
+  <div class="container">
+    <div class="reg-layout">
+      <div class="reveal">
+        <div style="margin-bottom:14px"><span class="tag tag-gold">立即报名</span></div>
+        <h2 class="reg-ttl" data-ds-editable="cta-title">开启你的<br><em>羽毛球训练之旅</em></h2>
+        <p class="reg-sub">填写报名意向表，我们的教练顾问将在 24 小时内联系您，为您推荐最适合的课程方案。</p>
+        <ul class="reg-bens">
+          <li><span class="ben-chk">✓</span>免费水平评估，精准课程匹配</li>
+          <li><span class="ben-chk">✓</span>体验课后无压力决定是否续课</li>
+          <li><span class="ben-chk">✓</span>专业教练一对一课程建议</li>
+          <li><span class="ben-chk">✓</span>灵活时段，兼顾学业与工作安排</li>
+        </ul>
+        <p class="ph" style="margin-top:18px">⚠ 报名表单为原型模拟，不连接真实后端，不处理或存储实际数据。</p>
+      </div>
+      <div class="reveal d2">
+        <div class="form-card">
+          <div id="form-body">
+            <div class="form-ttl">报名意向登记</div>
+            <div class="form-sttl">填写基本信息，我们将尽快与您联系 <span class="ph">（原型示例）</span></div>
+            <form onsubmit="submitForm(event)" novalidate>
+              <div class="frow">
+                <div class="fg">
+                  <label class="flbl" for="f-name">姓名 *</label>
+                  <input class="fctrl" type="text" id="f-name" name="name" placeholder="请输入姓名" required>
+                </div>
+                <div class="fg">
+                  <label class="flbl" for="f-age">年龄</label>
+                  <input class="fctrl" type="text" id="f-age" name="age" placeholder="例：8 岁 / 成人">
+                </div>
+              </div>
+              <div class="fg">
+                <label class="flbl" for="f-level">当前水平</label>
+                <select class="fctrl" id="f-level" name="level">
+                  <option value="">请选择水平</option>
+                  <option>零基础（从未打过）</option>
+                  <option>初级（能打基础球，不稳定）</option>
+                  <option>中级（有一定基础，想系统提升）</option>
+                  <option>进阶（有竞技目标）</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label class="flbl" for="f-course">感兴趣的课程</label>
+                <select class="fctrl" id="f-course" name="course">
+                  <option value="">请选择课程方向</option>
+                  <option>青少年基础班</option>
+                  <option>青少年进阶训练班</option>
+                  <option>成人零基础班</option>
+                  <option>私教 / 小组强化课</option>
+                  <option>体验课（先试试看）</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label class="flbl" for="f-contact">联系方式 *</label>
+                <input class="fctrl" type="text" id="f-contact" name="contact" placeholder="电话 / WhatsApp / 微信（占位）" required>
+              </div>
+              <div class="fg">
+                <label class="flbl" for="f-note">其他备注</label>
+                <textarea class="fctrl" id="f-note" name="note" rows="3" placeholder="例：期望上课时间、孩子年龄、特殊需求等" style="resize:vertical"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary fsub" data-ds-editable="form-submit-cta">提交报名意向</button>
+              <p class="fdis">提交即表示您同意我们与您联系了解课程详情。<br><em style="color:var(--brand-sport)">⚠ 此为原型表单，不传输任何真实数据。</em></p>
+            </form>
+          </div>
+          <div class="form-ok" id="form-ok">
+            <div class="ok-ico">✓</div>
+            <div class="ok-ttl">已收到报名意向！</div>
+            <p class="ok-note">感谢您填写报名意向登记表。我们的教练顾问将在 24 小时内与您联系，为您安排课程评估与体验安排。</p>
+            <span class="ok-badge">⚠ 已收到报名意向（原型示例）— 不传输真实数据</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer data-ds-section="footer" role="contentinfo">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo-row">
+          <div class="foot-logo">
+            <img data-ds-asset-slot="footer-logo"
+              src="assets/01-m3_logo.jpg"
+              alt="M3 Badminton Academy Logo"
+              onerror="this.style.display='none';document.getElementById('fl-fb').style.display='flex'">
+            <div id="fl-fb" class="foot-logo-fb">M3</div>
+          </div>
+          <!-- Revised premium wordmark for footer -->
+          <span class="foot-wordmark" data-ds-editable="footer-brand-name">
+            <span class="foot-wm-m3">M3</span>
+            <span class="foot-wm-rule"></span>
+            <span class="foot-wm-sub">Badminton&nbsp;Academy</span>
+          </span>
+        </div>
+        <p class="foot-tag">系统化羽毛球训练，<br>从基础动作到比赛意识。</p>
+        <div class="foot-social">
+          <a href="#" class="soc-btn" aria-label="微信（占位）">💬</a>
+          <a href="#" class="soc-btn" aria-label="Instagram（占位）">📸</a>
+          <a href="#" class="soc-btn" aria-label="Facebook（占位）">👍</a>
+          <a href="#" class="soc-btn" aria-label="YouTube（占位）">▶</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-hdr">课程</div>
+        <ul class="foot-links">
+          <li><a href="#programs">青少年基础班</a></li>
+          <li><a href="#programs">青少年进阶班</a></li>
+          <li><a href="#programs">成人零基础班</a></li>
+          <li><a href="#programs">私教强化课</a></li>
+          <li><a href="#pricing">价格套餐</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-hdr">关于我们</div>
+        <ul class="foot-links">
+          <li><a href="#founder">创始人介绍</a></li>
+          <li><a href="#coaches">教练团队</a></li>
+          <li><a href="#outcomes">学员成果</a></li>
+          <li><a href="#schedule">课程时间表</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-hdr">联系我们</div>
+        <div class="foot-ci"><span class="foot-cl">地址</span><span>〔示例地址 Placeholder〕<br>待客户提供</span></div>
+        <div class="foot-ci"><span class="foot-cl">电话</span><span>〔示例电话 Placeholder〕</span></div>
+        <div class="foot-ci"><span class="foot-cl">微信</span><span>〔示例微信 Placeholder〕</span></div>
+        <div class="foot-ci"><span class="foot-cl">邮件</span><span>〔示例邮箱 Placeholder〕</span></div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span class="foot-copy">© 2024 M3 Badminton Academy. All rights reserved.</span>
+      <span class="foot-proto">⚠ 原型版本 — 所有业务信息待客户确认后更新，未发布上线。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>10);
+});
+
+// MOBILE MENU
+function toggleMob(){
+  var m=document.getElementById('mob-menu'),b=document.getElementById('nav-btn');
+  var open=m.classList.toggle('open');
+  b.setAttribute('aria-expanded',open);
+}
+function closeMob(){
+  document.getElementById('mob-menu').classList.remove('open');
+  document.getElementById('nav-btn').setAttribute('aria-expanded','false');
+}
+document.addEventListener('click',function(e){
+  var m=document.getElementById('mob-menu'),b=document.getElementById('nav-btn');
+  if(!m.contains(e.target)&&!b.contains(e.target)) m.classList.remove('open');
+});
+
+// REVEAL OBSERVER
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target);}
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -36px 0px'});
+  els.forEach(function(el){obs.observe(el);});
+})();
+
+// FAQ ACCORDION
+function toggleFaq(btn){
+  var ans=btn.nextElementSibling;
+  var wasOpen=btn.classList.contains('open');
+  document.querySelectorAll('.faq-q.open').forEach(function(q){
+    q.classList.remove('open');q.nextElementSibling.classList.remove('open');q.setAttribute('aria-expanded','false');
+  });
+  if(!wasOpen){btn.classList.add('open');ans.classList.add('open');btn.setAttribute('aria-expanded','true');}
+}
+
+// FORM SUBMIT SIMULATION
+function submitForm(e){
+  e.preventDefault();
+  var name=document.getElementById('f-name').value.trim();
+  var contact=document.getElementById('f-contact').value.trim();
+  if(!name||!contact){alert('请填写姓名和联系方式后再提交。');return;}
+  document.getElementById('form-body').style.display='none';
+  document.getElementById('form-ok').classList.add('show');
+}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t=document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
