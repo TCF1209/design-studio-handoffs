@@ -1,0 +1,211 @@
+{
+  "approvedSourceVersionIds": [
+    "sv_design_studio_pricing_offers_2026_05_27",
+    "sv_design_studio_engineering_constraints_2026_05_27",
+    "sv_design_studio_product_positioning_2026_05_27",
+    "sv_design_studio_design_system_2026_05_27",
+    "sv_design_studio_legal_scope_limits_2026_05_27",
+    "sv_design_studio_brand_voice_2026_05_27"
+  ],
+  "projectAssets": [
+    {
+      "assetId": "design_asset_mpyvvkyt_c08058be",
+      "kind": "photo",
+      "fileName": "pexels-18499504-pilates-fitness-class.jpg",
+      "mimeType": "image/png",
+      "byteSize": 2435326,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpyvvkyt_c08058be?tenantId=tenant_duocode_design_studio&projectId=design_project_mpyvrye7",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "A contemporary Pilates studio equipped with multiple wooden reformers for fitness training.",
+        "blobAccess": "private",
+        "height": 4000,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "Lê Đức",
+        "photographerUrl": "https://www.pexels.com/@lngdik23",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "18499504",
+        "searchQuery": "pilates fitness class",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mpyvv9vx_xeixzwau",
+        "sourceUrl": "https://www.pexels.com/photo/a-modern-fitness-studio-18499504/",
+        "sourcedAt": "2026-06-04T02:36:01.798Z",
+        "width": 6000
+      }
+    },
+    {
+      "assetId": "design_asset_mpyvvj68_c4974941",
+      "kind": "photo",
+      "fileName": "pexels-6339494-personal-training-studio.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 322973,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpyvvj68_c4974941?tenantId=tenant_duocode_design_studio&projectId=design_project_mpyvrye7",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "Adults exercising in an indoor fitness class with dumbbells and yoga mats for healthy lifestyle.",
+        "blobAccess": "private",
+        "height": 3057,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "Pavel Danilyuk",
+        "photographerUrl": "https://www.pexels.com/@pavel-danilyuk",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "6339494",
+        "searchQuery": "personal training studio",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mpyvv9vx_xeixzwau",
+        "sourceUrl": "https://www.pexels.com/photo/people-practicing-yoga-inside-the-studio-6339494/",
+        "sourcedAt": "2026-06-04T02:35:58.626Z",
+        "width": 4579
+      }
+    },
+    {
+      "assetId": "design_asset_mpyvvgnv_06b2d8d1",
+      "kind": "photo",
+      "fileName": "pexels-18499502-boutique-fitness-studio-class.jpg",
+      "mimeType": "image/png",
+      "byteSize": 2202665,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpyvvgnv_06b2d8d1?tenantId=tenant_duocode_design_studio&projectId=design_project_mpyvrye7",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "Bright and modern pilates studio with multiple reformer machines for fitness enthusiasts.",
+        "blobAccess": "private",
+        "height": 3331,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "Lê Đức",
+        "photographerUrl": "https://www.pexels.com/@lngdik23",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "18499502",
+        "searchQuery": "boutique fitness studio class",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mpyvv9vx_xeixzwau",
+        "sourceUrl": "https://www.pexels.com/photo/a-modern-fitness-studio-18499502/",
+        "sourcedAt": "2026-06-04T02:35:56.713Z",
+        "width": 6000
+      }
+    },
+    {
+      "assetId": "design_asset_mpyvry6o_e628da69",
+      "kind": "logo",
+      "fileName": "logo_gym.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 22957,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpyvry6o_e628da69?tenantId=tenant_duocode_design_studio&projectId=design_project_mpyvrye7",
+      "usagePolicy": "customer_provided_reference",
+      "metadata": {
+        "blobAccess": "private",
+        "commitReason": "attached_to_sent_message",
+        "committedAt": "2026-06-04T02:34:02.514Z",
+        "committedByMessageId": "user_mpyvt0i8_c1wyhi",
+        "lifecycle": "pending_message_attachment",
+        "source": "chat_upload",
+        "uploadedAt": "2026-06-04T02:33:11.328Z"
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citationKey": "src_design_studio_pricing_offers:sv_design_studio_pricing_offers_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-XBVnMB7LLyUgrwhEBPZxRk",
+      "providerMode": "openai",
+      "score": 0.6541,
+      "sourceDocumentId": "src_design_studio_pricing_offers",
+      "sourceVersionId": "sv_design_studio_pricing_offers_2026_05_27",
+      "title": "DuoCode Design Studio Pricing And Offers"
+    },
+    {
+      "citationKey": "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-FGVx9mmG5etWuhoZ2X1zHc",
+      "providerMode": "openai",
+      "score": 0.5087,
+      "sourceDocumentId": "src_design_studio_engineering_constraints",
+      "sourceVersionId": "sv_design_studio_engineering_constraints_2026_05_27",
+      "title": "DuoCode Design Studio Engineering Constraints"
+    },
+    {
+      "citationKey": "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-6Do2FZYT7byae2rTyiSfaK",
+      "providerMode": "openai",
+      "score": 0.4841,
+      "sourceDocumentId": "src_design_studio_product_positioning",
+      "sourceVersionId": "sv_design_studio_product_positioning_2026_05_27",
+      "title": "DuoCode Design Studio Product Positioning"
+    },
+    {
+      "citationKey": "src_design_studio_design_system:sv_design_studio_design_system_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-8Pt6PG8u12YrjPUzW1sf2h",
+      "providerMode": "openai",
+      "score": 0.4348,
+      "sourceDocumentId": "src_design_studio_design_system",
+      "sourceVersionId": "sv_design_studio_design_system_2026_05_27",
+      "title": "DuoCode Design Studio Design System Rules"
+    },
+    {
+      "citationKey": "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-C4M26THWTr46UN8obHYf8k",
+      "providerMode": "openai",
+      "score": 0.4221,
+      "sourceDocumentId": "src_design_studio_legal_scope_limits",
+      "sourceVersionId": "sv_design_studio_legal_scope_limits_2026_05_27",
+      "title": "DuoCode Design Studio Legal And Scope Limits"
+    },
+    {
+      "citationKey": "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-5FmGZg5qtHnErxmhm5aLuf",
+      "providerMode": "openai",
+      "score": 0.402,
+      "sourceDocumentId": "src_design_studio_brand_voice",
+      "sourceVersionId": "sv_design_studio_brand_voice_2026_05_27",
+      "title": "DuoCode Design Studio Brand Voice"
+    }
+  ],
+  "sourceBackedClaims": [
+    {
+      "citationKeys": [
+        "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27"
+      ],
+      "claim": "Single HTML is the default first-pass prototype tier; this artifact should not require npm install and must not embed secrets."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "Generated artifacts are draft deliverables until reviewed, and publishing requires recorded approval."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "Design Studio may propose copy, layout, interaction ideas, and prototype behavior, but unsupported claims should be refused, clarified, or labeled as design proposals."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27",
+        "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27"
+      ],
+      "claim": "The Design Studio workflow is intended to produce a grounded design brief, inspectable prototype artifact, and approval-ready delivery trail; factual service claims require approved source citations."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27"
+      ],
+      "claim": "The worker may generate prototype files, but must not own customer state, payment state, source truth, approval state, or publish state."
+    }
+  ],
+  "forbiddenClaims": [
+    "Do not claim a real address, phone number, opening hours, trainer names, team credentials, membership prices, achievements, transformation results, or testimonials unless provided later by the customer.",
+    "Do not present stock/reference photos as real LEGENDS OLD SKOOL GYM SENTOSA facilities, staff, students, members, events, or classes.",
+    "Do not claim real booking, real payment, membership checkout, CRM capture, email sending, WhatsApp automation, or backend form submission.",
+    "Do not claim production readiness, deployment, legal compliance, security certification, or guaranteed business outcomes.",
+    "Do not claim AI-generated images or videos will be produced for this launch path.",
+    "Do not use unsupported superlatives such as “best gym in Sentosa,” “guaranteed transformation,” or “certified trainers” unless verified text is supplied by the customer."
+  ]
+}

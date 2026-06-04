@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "html_exists",
+      "status": "passed"
+    },
+    {
+      "name": "html_non_empty",
+      "status": "passed"
+    },
+    {
+      "name": "single_html_document",
+      "status": "passed"
+    },
+    {
+      "name": "no_embedded_secret_pattern",
+      "status": "passed"
+    },
+    {
+      "name": "no_external_network_assets",
+      "status": "passed"
+    },
+    {
+      "name": "no_live_backend_claim",
+      "status": "passed"
+    },
+    {
+      "name": "no_duocode_brand_leakage",
+      "status": "passed",
+      "detail": "Customer artifact does not reuse DuoCode product brand."
+    },
+    {
+      "name": "revision_contract_sections",
+      "status": "passed",
+      "detail": "21 unique data-ds-section markers found: hero, trust-strip, programs, facilities, schedule, pricing, outcomes, faq, cta, footer, header, program-card-1, program-card-2, program-card-3, program-card-4, pricing-card-1, pricing-card-2, pricing-card-3, testimonial-1, testimonial-2, testimonial-3"
+    },
+    {
+      "name": "revision_contract_editables",
+      "status": "passed",
+      "detail": "48 unique data-ds-editable markers found."
+    },
+    {
+      "name": "revision_contract_asset_slots",
+      "status": "passed",
+      "detail": "5 unique data-ds-asset-slot markers found."
+    },
+    {
+      "name": "revision_contract_style_tokens",
+      "status": "passed",
+      "detail": "Required style tokens are present."
+    },
+    {
+      "name": "render_desktop_nonblank_text",
+      "status": "passed",
+      "detail": "6029 visible text chars"
+    },
+    {
+      "name": "render_desktop_visible_elements",
+      "status": "passed",
+      "detail": "360 visible elements"
+    },
+    {
+      "name": "render_mobile_nonblank_text",
+      "status": "passed",
+      "detail": "5972 visible text chars"
+    },
+    {
+      "name": "render_mobile_visible_elements",
+      "status": "passed",
+      "detail": "356 visible elements"
+    }
+  ],
+  "screenshots": [
+    {
+      "viewport": "desktop",
+      "path": "screenshots\\desktop.png",
+      "status": "written"
+    },
+    {
+      "viewport": "mobile",
+      "path": "screenshots\\mobile.png",
+      "status": "written"
+    }
+  ]
+}

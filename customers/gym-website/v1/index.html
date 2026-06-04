@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legends Old Skool Gym Sentosa</title>
+<style>
+:root {
+  --brand-primary: #E50914;
+  --brand-accent: #C8A45D;
+  --surface: #050505;
+  --surface-alt: #171717;
+  --surface-card: #1C1C1C;
+  --text: #F7F3EA;
+  --muted: #A3A3A3;
+  --radius-card: 8px;
+  --space-section: 80px;
+  --shadow-card: 0 4px 32px rgba(0,0,0,0.6);
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --transition: 0.3s ease;
+  --border-subtle: rgba(247,243,234,0.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── UTILITY ── */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.placeholder-tag {
+  display: inline-block;
+  background: rgba(229,9,20,0.12);
+  border: 1px solid rgba(229,9,20,0.35);
+  color: #E50914;
+  font-size: 10px;
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 5px;
+  vertical-align: middle;
+  font-style: normal;
+}
+.proposed-tag {
+  display: inline-block;
+  background: rgba(200,164,93,0.1);
+  border: 1px solid rgba(200,164,93,0.3);
+  color: var(--brand-accent);
+  font-size: 10px;
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 5px;
+  vertical-align: middle;
+  font-style: normal;
+}
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  font-family: var(--font-body);
+  margin-bottom: 12px;
+  display: block;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3.8vw, 44px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.section-sub {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 560px;
+}
+.red-rule { width: 44px; height: 3px; background: var(--brand-primary); margin: 18px 0 28px; }
+.red-rule.center { margin: 18px auto 28px; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--brand-primary);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 14px 28px;
+  border: none; border-radius: 4px; cursor: pointer;
+  text-decoration: none;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn-primary:hover {
+  background: #c40712;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(229,9,20,0.35);
+}
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 13px 27px;
+  border: 1px solid rgba(247,243,234,0.28);
+  border-radius: 4px; cursor: pointer;
+  text-decoration: none;
+  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+}
+.btn-outline:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  transform: translateY(-2px);
+}
+:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; }
+
+/* ── FADE-UP ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ─────────────────────────────
+   HEADER
+───────────────────────────── */
+#site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(5,5,5,0.94);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: box-shadow var(--transition);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+}
+.header-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; flex-shrink: 0;
+}
+.header-logo img {
+  height: 46px; width: auto; object-fit: contain;
+}
+.logo-img-fallback {
+  height: 46px; width: 46px;
+  background: var(--brand-primary); border-radius: 4px;
+  display: none; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-size: 18px; font-weight: 700; color: #fff;
+}
+.logo-text {
+  font-family: var(--font-heading); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--text);
+  line-height: 1.3; max-width: 130px;
+}
+nav.main-nav { display: flex; align-items: center; gap: 30px; }
+nav.main-nav a {
+  color: var(--muted); text-decoration: none;
+  font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 600;
+  transition: color var(--transition);
+}
+nav.main-nav a:hover { color: var(--text); }
+.nav-cta { flex-shrink: 0; }
+.menu-toggle {
+  display: none; background: none; border: none; cursor: pointer;
+  padding: 8px; flex-direction: column; gap: 5px;
+}
+.menu-toggle span {
+  display: block; width: 24px; height: 2px;
+  background: var(--text); border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+.mobile-nav {
+  display: none; background: var(--surface-alt);
+  border-top: 1px solid var(--border-subtle);
+  padding: 24px 24px 28px; flex-direction: column; gap: 4px;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  color: var(--text); text-decoration: none;
+  font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600;
+  padding: 12px 0; border-bottom: 1px solid var(--border-subtle);
+  transition: color var(--transition);
+}
+.mobile-nav a:hover { color: var(--brand-primary); }
+.mobile-nav .btn-primary { margin-top: 12px; justify-content: center; width: 100%; }
+
+@media (max-width: 860px) {
+  nav.main-nav { display: none; }
+  .nav-cta { display: none; }
+  .menu-toggle { display: flex; }
+}
+
+/* ─────────────────────────────
+   HERO
+───────────────────────────── */
+[data-ds-section="hero"] {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  background: var(--surface); overflow: hidden;
+  padding-top: 70px;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(229,9,20,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229,9,20,0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute; top: 15%; left: -8%;
+  width: 640px; height: 640px;
+  background: radial-gradient(circle, rgba(229,9,20,0.07) 0%, transparent 68%);
+  pointer-events: none;
+}
+.hero-glow-right {
+  position: absolute; bottom: 10%; right: -10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(229,9,20,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-layout {
+  position: relative; z-index: 2;
+  padding: var(--space-section) 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px; align-items: center;
+}
+.hero-eyebrow {
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--brand-primary); font-weight: 600;
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 26px; height: 2px; background: var(--brand-primary);
+}
+.hero-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 5.2vw, 62px);
+  font-weight: 700; line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text); margin-bottom: 22px;
+}
+.hero-h1 em { font-style: normal; color: var(--brand-primary); }
+.hero-sub {
+  font-size: 17px; color: var(--muted);
+  line-height: 1.72; max-width: 480px; margin-bottom: 14px;
+}
+.hero-location {
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 34px;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-logo-col {
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-logo-ring {
+  position: relative; width: 300px; height: 300px;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-logo-ring::before {
+  content: ''; position: absolute; inset: 0;
+  border: 1px solid rgba(229,9,20,0.18); border-radius: 50%;
+}
+.hero-logo-ring::after {
+  content: ''; position: absolute; inset: 18px;
+  border: 1px solid rgba(229,9,20,0.08); border-radius: 50%;
+}
+.hero-logo-ring img {
+  width: 200px; height: 200px; object-fit: contain; position: relative; z-index: 1;
+  filter: drop-shadow(0 0 36px rgba(229,9,20,0.2));
+}
+.hero-logo-ring .ring-fallback {
+  width: 200px; height: 200px;
+  background: var(--surface-alt);
+  border: 2px solid var(--brand-primary);
+  border-radius: 50%;
+  display: none; align-items: center; justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 28px; font-weight: 700; color: var(--brand-primary);
+  text-align: center; line-height: 1.3;
+  position: relative; z-index: 1;
+}
+
+@media (max-width: 740px) {
+  .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+  .hero-eyebrow { justify-content: center; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-location { justify-content: center; }
+  .hero-ctas { justify-content: center; }
+  .hero-logo-col { order: -1; }
+  .hero-logo-ring { width: 210px; height: 210px; }
+  .hero-logo-ring img { width: 148px; height: 148px; }
+}
+
+/* ─────────────────────────────
+   TRUST STRIP
+───────────────────────────── */
+[data-ds-section="trust-strip"] {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 40px 0;
+}
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px; text-align: center;
+}
+.trust-item { padding: 14px; }
+.trust-num {
+  font-family: var(--font-heading);
+  font-size: 36px; font-weight: 700;
+  color: var(--brand-primary); line-height: 1;
+  margin-bottom: 6px;
+}
+.trust-lbl { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+@media (max-width: 600px) { .trust-grid { grid-template-columns: repeat(2,1fr); } }
+
+/* ─────────────────────────────
+   PROGRAMS / OFFERINGS
+───────────────────────────── */
+[data-ds-section="programs"] { padding: var(--space-section) 0; }
+.section-head { text-align: center; margin-bottom: 52px; }
+.section-head .section-sub { margin: 0 auto; }
+.offerings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+.offering-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 34px 30px;
+  position: relative; overflow: hidden;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-card);
+}
+.offering-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%; background: var(--brand-primary);
+}
+.offering-card:hover {
+  border-color: rgba(229,9,20,0.28);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 42px rgba(0,0,0,0.65);
+}
+.offering-icon {
+  width: 46px; height: 46px;
+  background: rgba(229,9,20,0.09);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 18px;
+}
+.offering-title {
+  font-family: var(--font-heading);
+  font-size: 21px; font-weight: 700;
+  color: var(--text); margin-bottom: 10px;
+}
+.offering-desc { font-size: 14px; color: var(--muted); line-height: 1.68; }
+@media (max-width: 600px) { .offerings-grid { grid-template-columns: 1fr; } }
+
+/* ─────────────────────────────
+   FACILITIES
+───────────────────────────── */
+[data-ds-section="facilities"] {
+  padding: var(--space-section) 0;
+  background: var(--surface-alt);
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  gap: 14px;
+}
+.photo-slot {
+  position: relative; border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+.photo-slot.tall { grid-row: span 2; }
+.photo-slot img {
+  width: 100%; height: 100%; min-height: 200px;
+  object-fit: cover; display: block;
+  transition: transform 0.55s ease;
+}
+.photo-slot:hover img { transform: scale(1.04); }
+.photo-fallback {
+  width: 100%; min-height: 220px;
+  background: linear-gradient(135deg, var(--surface-card), #222);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px; color: var(--muted); font-size: 13px;
+}
+.photo-credit {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(5,5,5,0.84);
+  padding: 5px 10px; font-size: 10px; color: var(--muted);
+  letter-spacing: 0.03em; line-height: 1.5;
+}
+.photo-credit strong { color: var(--brand-accent); }
+.photo-credit a { color: var(--muted); text-decoration: underline; }
+@media (max-width: 740px) {
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-slot.tall { grid-row: span 1; }
+}
+
+/* ─────────────────────────────
+   SCHEDULE / VISIT
+───────────────────────────── */
+[data-ds-section="schedule"] { padding: var(--space-section) 0; }
+.schedule-cols {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px; align-items: start;
+}
+.hours-table { width: 100%; border-collapse: collapse; }
+.hours-table tr { border-bottom: 1px solid var(--border-subtle); }
+.hours-table td { padding: 14px 0; font-size: 14px; }
+.hours-table td:first-child { color: var(--muted); letter-spacing: 0.03em; }
+.hours-table td:last-child { color: var(--text); text-align: right; font-weight: 600; }
+.contact-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 30px 28px;
+  box-shadow: var(--shadow-card);
+}
+.contact-card h3 {
+  font-family: var(--font-heading);
+  font-size: 20px; color: var(--text);
+  margin-bottom: 22px;
+}
+.contact-item {
+  display: flex; align-items: flex-start; gap: 13px;
+  margin-bottom: 18px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.contact-item:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 22px; }
+.c-icon {
+  width: 36px; height: 36px;
+  background: rgba(229,9,20,0.09);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.c-label { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+.c-val { font-size: 14px; color: var(--text); font-weight: 500; }
+@media (max-width: 740px) { .schedule-cols { grid-template-columns: 1fr; gap: 36px; } }
+
+/* ─────────────────────────────
+   PRICING
+───────────────────────────── */
+[data-ds-section="pricing"] {
+  padding: var(--space-section) 0;
+  background: var(--surface-alt);
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.pricing-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 34px 26px;
+  text-align: center; position: relative;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-card);
+}
+.pricing-card.featured {
+  border-color: var(--brand-primary);
+  background: linear-gradient(160deg, rgba(229,9,20,0.06), var(--surface));
+}
+.pricing-card.featured::before {
+  content: 'Most Popular';
+  position: absolute; top: -1px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--brand-primary); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 4px 14px;
+  border-radius: 0 0 6px 6px;
+}
+.pricing-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.7); }
+.pricing-plan {
+  display: block; font-size: 11px; letter-spacing: 0.17em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
+}
+.pricing-price {
+  font-family: var(--font-heading);
+  font-size: 46px; font-weight: 700; color: var(--text);
+  line-height: 1; margin-bottom: 4px;
+}
+.pricing-price sup {
+  font-size: 20px; vertical-align: super; color: var(--muted);
+}
+.pricing-period { font-size: 12px; color: var(--muted); margin-bottom: 26px; }
+.pricing-feats { list-style: none; text-align: left; margin-bottom: 26px; }
+.pricing-feats li {
+  font-size: 13px; color: var(--muted);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center; gap: 8px;
+}
+.pricing-feats li::before { content: '✓'; color: var(--brand-primary); font-weight: 700; flex-shrink: 0; }
+@media (max-width: 740px) { .pricing-grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; } }
+
+/* ─────────────────────────────
+   TESTIMONIALS
+───────────────────────────── */
+[data-ds-section="outcomes"] { padding: var(--space-section) 0; }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.t-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition);
+}
+.t-card:hover { transform: translateY(-3px); }
+.t-quote {
+  font-family: var(--font-heading);
+  font-size: 34px; color: var(--brand-primary);
+  line-height: 1; margin-bottom: 10px;
+}
+.t-text {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.72; font-style: italic;
+  margin-bottom: 18px;
+}
+.t-author { display: flex; align-items: center; gap: 11px; }
+.t-avatar {
+  width: 38px; height: 38px; background: var(--brand-primary);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+.t-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.t-meta { font-size: 11px; color: var(--muted); }
+@media (max-width: 740px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+/* ─────────────────────────────
+   FAQ
+───────────────────────────── */
+[data-ds-section="faq"] {
+  padding: var(--space-section) 0;
+  background: var(--surface-alt);
+}
+.faq-list { max-width: 740px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--border-subtle); }
+.faq-q {
+  width: 100%; background: none; border: none; cursor: pointer;
+  padding: 21px 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  text-align: left;
+}
+.faq-q span {
+  font-size: 15px; font-weight: 600; color: var(--text);
+  font-family: var(--font-body); line-height: 1.4;
+}
+.faq-chevron {
+  width: 28px; height: 28px;
+  border: 1px solid rgba(247,243,234,0.14);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 13px; color: var(--muted);
+  transition: transform var(--transition), border-color var(--transition), color var(--transition);
+}
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+  border-color: var(--brand-primary); color: var(--brand-primary);
+}
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-a p {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.72; padding-bottom: 20px;
+}
+.faq-item.open .faq-a { max-height: 300px; }
+
+/* ─────────────────────────────
+   CTA SECTION
+───────────────────────────── */
+[data-ds-section="cta"] {
+  padding: var(--space-section) 0;
+  position: relative; overflow: hidden;
+}
+.cta-glow {
+  position: absolute; inset: 0;
+  background: linear-gradient(130deg, rgba(229,9,20,0.1), transparent 58%);
+  pointer-events: none;
+}
+.cta-inner {
+  position: relative; text-align: center;
+  max-width: 680px; margin: 0 auto;
+}
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+.cta-note { font-size: 12px; color: var(--muted); opacity: 0.7; }
+
+/* ─────────────────────────────
+   ENQUIRY PANEL
+───────────────────────────── */
+.enquiry-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.78); z-index: 3000;
+  align-items: center; justify-content: center;
+  padding: 24px;
+}
+.enquiry-overlay.open { display: flex; }
+.enquiry-panel {
+  background: var(--surface-alt);
+  border: 1px solid rgba(229,9,20,0.28);
+  border-radius: 12px;
+  padding: 38px 34px;
+  width: 100%; max-width: 470px;
+  position: relative;
+  max-height: 92vh; overflow-y: auto;
+}
+.eq-close {
+  position: absolute; top: 14px; right: 14px;
+  background: none; border: none; color: var(--muted);
+  font-size: 20px; cursor: pointer; line-height: 1; padding: 4px;
+  transition: color var(--transition);
+}
+.eq-close:hover { color: var(--text); }
+.eq-title {
+  font-family: var(--font-heading);
+  font-size: 22px; color: var(--text); margin-bottom: 8px;
+}
+.eq-proto-note {
+  background: rgba(229,9,20,0.07);
+  border: 1px solid rgba(229,9,20,0.2);
+  border-radius: 4px; padding: 8px 12px;
+  font-size: 12px; color: var(--brand-primary);
+  margin-bottom: 22px;
+}
+.fg { margin-bottom: 16px; }
+.fg label {
+  display: block; font-size: 11px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+}
+.fg input, .fg textarea, .fg select {
+  width: 100%;
+  background: var(--surface); border: 1px solid var(--border-subtle);
+  border-radius: 4px; color: var(--text);
+  font-family: var(--font-body); font-size: 14px;
+  padding: 11px 13px; outline: none;
+  transition: border-color var(--transition);
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--brand-primary); }
+.fg textarea { resize: vertical; min-height: 88px; }
+.fg select option { background: var(--surface-alt); }
+.form-success {
+  display: none; text-align: center; padding: 18px;
+  background: rgba(229,9,20,0.07);
+  border: 1px solid rgba(229,9,20,0.2);
+  border-radius: 6px; color: var(--text); font-size: 14px; line-height: 1.6;
+}
+
+/* ─────────────────────────────
+   FOOTER
+───────────────────────────── */
+footer[data-ds-section="footer"] {
+  background: #020202;
+  border-top: 1px solid var(--border-subtle);
+  padding: 56px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.footer-brand-logo {
+  height: 50px; width: auto; object-fit: contain; display: block; margin-bottom: 14px;
+}
+.footer-brand-fallback {
+  height: 50px; width: 50px;
+  background: var(--brand-primary); border-radius: 4px;
+  display: none; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-size: 19px; font-weight: 700; color: #fff;
+  margin-bottom: 14px;
+}
+.footer-biz-name {
+  font-family: var(--font-heading);
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text); margin-bottom: 8px;
+}
+.footer-tagline { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.footer-col-head {
+  font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--brand-primary);
+  margin-bottom: 16px;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 9px; }
+.footer-links a {
+  font-size: 13px; color: var(--muted);
+  text-decoration: none; transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--text); }
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 26px;
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 18px; flex-wrap: wrap;
+}
+.footer-copy { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.footer-credits {
+  font-size: 11px; color: var(--muted); opacity: 0.65;
+  line-height: 1.7; text-align: right;
+}
+.footer-credits a { color: var(--muted); }
+@media (max-width: 740px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { flex-direction: column; }
+  .footer-credits { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     HEADER
+══════════════════════════════ -->
+<header id="site-header" data-ds-section="header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+
+      <a class="header-logo" href="#hero" aria-label="Legends Old Skool Gym Sentosa — Home" data-ds-asset-slot="logo">
+        <img
+          src="assets/01-logo_gym.jpg"
+          alt="Legends Old Skool Gym Sentosa logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+        <span class="logo-img-fallback" aria-hidden="true">L</span>
+        <span class="logo-text">Legends<br>Old Skool Gym</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#programs">Training</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#schedule">Visit</a>
+        <a href="#pricing">Membership</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button class="btn-primary" data-ds-editable="primary-cta" onclick="openEnquiry()">Plan Your Visit</button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#programs"    onclick="closeNav()">Training</a>
+    <a href="#facilities"  onclick="closeNav()">Facilities</a>
+    <a href="#schedule"    onclick="closeNav()">Visit</a>
+    <a href="#pricing"     onclick="closeNav()">Membership</a>
+    <a href="#faq"         onclick="closeNav()">FAQ</a>
+    <button class="btn-primary" onclick="closeNav();openEnquiry();">Plan Your Visit</button>
+  </nav>
+</header>
+
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section data-ds-section="hero" id="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow"       aria-hidden="true"></div>
+  <div class="hero-glow-right" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero-layout">
+
+      <div class="fade-up">
+        <p class="hero-eyebrow">
+          Sentosa, Singapore &nbsp;·&nbsp; Est.&nbsp;<span data-ds-editable="founding-year">YYYY</span>
+          <span class="placeholder-tag">placeholder</span>
+        </p>
+        <h1 class="hero-h1" data-ds-editable="hero-title">
+          Old-School Strength.<br>
+          <em>Premium Training</em><br>
+          Atmosphere.
+        </h1>
+        <p class="hero-sub" data-ds-editable="hero-subtitle">
+          A serious lifting space built for local lifters who value discipline, community, and real training culture. No fluff — just results.
+          <span class="proposed-tag">proposed copy</span>
+        </p>
+        <p class="hero-location">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span data-ds-editable="hero-location">[Street Address], Sentosa, Singapore</span>
+          <span class="placeholder-tag">placeholder address</span>
+        </p>
+        <div class="hero-ctas">
+          <button class="btn-primary" data-ds-editable="hero-primary-cta"  onclick="openEnquiry()">Plan Your Visit</button>
+          <a      class="btn-outline"  data-ds-editable="hero-secondary-cta" href="#pricing">View Memberships</a>
+        </div>
+      </div>
+
+      <div class="hero-logo-col fade-up" style="transition-delay:.15s;" data-ds-asset-slot="hero-media">
+        <div class="hero-logo-ring">
+          <img
+            src="assets/01-logo_gym.jpg"
+            alt="Legends Old Skool Gym Sentosa"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <span class="ring-fallback" aria-hidden="true">LEGENDS<br>GYM</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     TRUST STRIP
+══════════════════════════════ -->
+<section data-ds-section="trust-strip" aria-label="Key stats (placeholders)">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item fade-up">
+        <div class="trust-num" data-ds-editable="stat-1-number">500+</div>
+        <div class="trust-lbl">Members <span class="placeholder-tag">placeholder</span></div>
+      </div>
+      <div class="trust-item fade-up" style="transition-delay:.1s;">
+        <div class="trust-num" data-ds-editable="stat-2-number">10+</div>
+        <div class="trust-lbl">Years in Sentosa <span class="placeholder-tag">placeholder</span></div>
+      </div>
+      <div class="trust-item fade-up" style="transition-delay:.2s;">
+        <div class="trust-num" data-ds-editable="stat-3-number">7</div>
+        <div class="trust-lbl">Days a Week <span class="placeholder-tag">placeholder</span></div>
+      </div>
+      <div class="trust-item fade-up" style="transition-delay:.3s;">
+        <div class="trust-num" data-ds-editable="stat-4-number">4</div>
+        <div class="trust-lbl">Training Zones <span class="placeholder-tag">placeholder</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     PROGRAMS / OFFERINGS
+══════════════════════════════ -->
+<section data-ds-section="programs" id="programs">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Training Built Around <span style="color:var(--brand-primary)">You</span></h2>
+      <div class="red-rule center"></div>
+      <p class="section-sub">
+        From open gym to coached sessions — find the format that fits your goals and schedule.
+        <span class="proposed-tag">proposed copy</span>
+      </p>
+    </div>
+
+    <div class="offerings-grid">
+
+      <div class="offering-card fade-up" data-ds-section="program-card-1">
+        <div class="offering-icon" aria-hidden="true">🏋️</div>
+        <h3 class="offering-title" data-ds-editable="program-card-1-title">
+          Strength Training <span class="proposed-tag">proposed</span>
+        </h3>
+        <p class="offering-desc">
+          Train with purpose on a full range of free weights and compound lifting stations. The floor is yours — no waiting, no distractions.
+        </p>
+      </div>
+
+      <div class="offering-card fade-up" style="transition-delay:.1s;" data-ds-section="program-card-2">
+        <div class="offering-icon" aria-hidden="true">🚪</div>
+        <h3 class="offering-title" data-ds-editable="program-card-2-title">
+          Open Gym Access <span class="proposed-tag">proposed</span>
+        </h3>
+        <p class="offering-desc">
+          Train on your own terms. Drop in or hold a membership for flexible daily access — morning grinds, evening sessions, or anything in between.
+        </p>
+      </div>
+
+      <div class="offering-card fade-up" style="transition-delay:.15s;" data-ds-section="program-card-3">
+        <div class="offering-icon" aria-hidden="true">👤</div>
+        <h3 class="offering-title" data-ds-editable="program-card-3-title">
+          Personal Coaching <span class="proposed-tag">proposed</span>
+        </h3>
+        <p class="offering-desc">
+          Work with an experienced coach for focused, personalised programming. Ideal for those who want to move further, faster — safely.
+        </p>
+      </div>
+
+      <div class="offering-card fade-up" style="transition-delay:.2s;" data-ds-section="program-card-4">
+        <div class="offering-icon" aria-hidden="true">👥</div>
+        <h3 class="offering-title" data-ds-editable="program-card-4-title">
+          Small Group Sessions <span class="proposed-tag">proposed</span>
+        </h3>
+        <p class="offering-desc">
+          Train hard alongside a small, motivated group. Community energy meets structured coaching — a rare combination in boutique fitness.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     FACILITIES / ATMOSPHERE
+══════════════════════════════ -->
+<section data-ds-section="facilities" id="facilities">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-label">The Space</span>
+      <h2 class="section-title">Feel the Atmosphere Before You Arrive</h2>
+      <div class="red-rule center"></div>
+      <p class="section-sub">
+        A serious training environment designed to motivate — every detail built for performance.
+        <span class="proposed-tag">proposed copy</span>
+      </p>
+    </div>
+
+    <div class="photo-grid">
+
+      <div class="photo-slot tall fade-up" data-ds-asset-slot="facility-photo-1">
+        <img
+          src="assets/02-pexels-18499502-boutique-fitness-studio-class.jpg"
+          alt="Bright and modern fitness studio with reformer machines — prototype reference photo only; not a LEGENDS GYM facility photo"
+          loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+        <div class="photo-fallback" style="display:none;" aria-hidden="true"><span>📷</span><span>Facility Photo Slot 1</span></div>
+        <div class="photo-credit">
+          <strong>Prototype reference photo</strong> · Photo by
+          <a href="https://www.pexels.com/@lngdik23" target="_blank" rel="noopener">Lê Đức</a> on
+          <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a> ·
+          Not a verified LEGENDS GYM facility photo
+        </div>
+      </div>
+
+      <div class="photo-slot fade-up" style="transition-delay:.1s;" data-ds-asset-slot="facility-photo-2">
+        <img
+          src="assets/03-pexels-6339494-personal-training-studio.jpg"
+          alt="Adults exercising in a fitness class — prototype reference photo only; not a LEGENDS GYM facility photo"
+          loading="lazy"
+          style="min-height:200px;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+        <div class="photo-fallback" style="display:none;min-height:200px;" aria-hidden="true"><span>📷</span><span>Facility Photo Slot 2</span></div>
+        <div class="photo-credit">
+          <strong>Prototype reference photo</strong> · Photo by
+          <a href="https://www.pexels.com/@pavel-danilyuk" target="_blank" rel="noopener">Pavel Danilyuk</a> on
+          <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a> ·
+          Not a verified LEGENDS GYM facility photo
+        </div>
+      </div>
+
+      <div class="photo-slot fade-up" style="transition-delay:.2s;" data-ds-asset-slot="gallery-image-1">
+        <img
+          src="assets/04-pexels-18499504-pilates-fitness-class.jpg"
+          alt="Contemporary Pilates studio with wooden reformers — prototype reference photo only; not a LEGENDS GYM facility photo"
+          loading="lazy"
+          style="min-height:200px;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+        <div class="photo-fallback" style="display:none;min-height:200px;" aria-hidden="true"><span>📷</span><span>Gallery Image Slot 1</span></div>
+        <div class="photo-credit">
+          <strong>Prototype reference photo</strong> · Photo by
+          <a href="https://www.pexels.com/@lngdik23" target="_blank" rel="noopener">Lê Đức</a> on
+          <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a> ·
+          Not a verified LEGENDS GYM facility photo
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     SCHEDULE / VISIT DETAILS
+══════════════════════════════ -->
+<section data-ds-section="schedule" id="schedule">
+  <div class="container">
+    <div class="schedule-cols">
+
+      <div class="fade-up">
+        <span class="section-label">Opening Hours</span>
+        <h2 class="section-title">Come Train With Us <span class="placeholder-tag">placeholder hours</span></h2>
+        <div class="red-rule"></div>
+        <p style="font-size:15px;color:var(--muted);margin-bottom:24px;">
+          Open throughout the week to fit your training schedule.
+          <span class="proposed-tag">proposed copy</span>
+        </p>
+        <table class="hours-table" aria-label="Opening hours (placeholder)">
+          <tbody>
+            <tr>
+              <td data-ds-editable="hours-weekday-label">Monday – Friday</td>
+              <td data-ds-editable="hours-weekday-times">6:00 AM – 10:00 PM <span class="placeholder-tag">placeholder</span></td>
+            </tr>
+            <tr>
+              <td data-ds-editable="hours-saturday-label">Saturday</td>
+              <td data-ds-editable="hours-saturday-times">7:00 AM – 8:00 PM <span class="placeholder-tag">placeholder</span></td>
+            </tr>
+            <tr>
+              <td data-ds-editable="hours-sunday-label">Sunday</td>
+              <td data-ds-editable="hours-sunday-times">8:00 AM – 6:00 PM <span class="placeholder-tag">placeholder</span></td>
+            </tr>
+            <tr>
+              <td data-ds-editable="hours-ph-label">Public Holidays</td>
+              <td data-ds-editable="hours-ph-times">9:00 AM – 5:00 PM <span class="placeholder-tag">placeholder</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="contact-card fade-up" style="transition-delay:.15s;">
+        <h3>Get In Touch</h3>
+        <div class="contact-item">
+          <div class="c-icon" aria-hidden="true">📍</div>
+          <div>
+            <div class="c-label">Address</div>
+            <div class="c-val" data-ds-editable="address">[Street], Sentosa, Singapore <span class="placeholder-tag">placeholder</span></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon" aria-hidden="true">📞</div>
+          <div>
+            <div class="c-label">Phone / WhatsApp</div>
+            <div class="c-val" data-ds-editable="phone">+65 XXXX XXXX <span class="placeholder-tag">placeholder</span></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon" aria-hidden="true">✉️</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val" data-ds-editable="email">hello@legendsgym.sg <span class="placeholder-tag">placeholder</span></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon" aria-hidden="true">📸</div>
+          <div>
+            <div class="c-label">Instagram</div>
+            <div class="c-val" data-ds-editable="instagram">@legendsgymsentosa <span class="placeholder-tag">placeholder</span></div>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openEnquiry()">
+          Ask About Training
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     PRICING / MEMBERSHIP
+══════════════════════════════ -->
+<section data-ds-section="pricing" id="pricing">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-label">Membership</span>
+      <h2 class="section-title">Find Your Plan</h2>
+      <div class="red-rule center"></div>
+      <p class="section-sub">
+        Flexible options for every training style.
+        <strong style="color:var(--brand-primary)">All prices below are placeholders</strong> — confirm with the gym directly.
+        <span class="placeholder-tag">placeholder prices</span>
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="pricing-card fade-up" data-ds-section="pricing-card-1">
+        <span class="pricing-plan" data-ds-editable="pricing-card-1-title">Day Pass</span>
+        <div class="pricing-price" data-ds-editable="pricing-card-1-price"><sup>$</sup>XX</div>
+        <div class="pricing-period">per visit <span class="placeholder-tag">placeholder</span></div>
+        <ul class="pricing-feats">
+          <li>Full open gym access</li>
+          <li>Locker room use</li>
+          <li>No commitment required</li>
+          <li>All equipment included</li>
+        </ul>
+        <button class="btn-outline" style="width:100%;justify-content:center;" onclick="openEnquiry()">Enquire</button>
+      </div>
+
+      <div class="pricing-card featured fade-up" style="transition-delay:.1s;" data-ds-section="pricing-card-2">
+        <span class="pricing-plan" data-ds-editable="pricing-card-2-title">Monthly Access</span>
+        <div class="pricing-price" data-ds-editable="pricing-card-2-price"><sup>$</sup>XXX</div>
+        <div class="pricing-period">per month <span class="placeholder-tag">placeholder</span></div>
+        <ul class="pricing-feats">
+          <li>Unlimited open gym access</li>
+          <li>Priority session booking</li>
+          <li>Group session discount</li>
+          <li>Member community access</li>
+          <li>No lock-in contract</li>
+        </ul>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openEnquiry()">Enquire</button>
+      </div>
+
+      <div class="pricing-card fade-up" style="transition-delay:.2s;" data-ds-section="pricing-card-3">
+        <span class="pricing-plan" data-ds-editable="pricing-card-3-title">PT Intro Package</span>
+        <div class="pricing-price" data-ds-editable="pricing-card-3-price"><sup>$</sup>XXX</div>
+        <div class="pricing-period">intro package <span class="placeholder-tag">placeholder</span></div>
+        <ul class="pricing-feats">
+          <li>Initial assessment session</li>
+          <li>Custom program design</li>
+          <li>X coached sessions</li>
+          <li>Ongoing check-ins</li>
+          <li>Open gym access included</li>
+        </ul>
+        <button class="btn-outline" style="width:100%;justify-content:center;" onclick="openEnquiry()">Enquire</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     TESTIMONIALS / COMMUNITY
+══════════════════════════════ -->
+<section data-ds-section="outcomes" id="community">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-label">Community</span>
+      <h2 class="section-title">What Our Members Say</h2>
+      <div class="red-rule center"></div>
+      <p class="section-sub" style="margin:0 auto;">
+        Real people, real training culture.
+        <span class="placeholder-tag">placeholder reviews — replace with verified member testimonials</span>
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <div class="t-card fade-up" data-ds-section="testimonial-1">
+        <div class="t-quote" aria-hidden="true">"</div>
+        <p class="t-text" data-ds-editable="testimonial-1-text">
+          "This gym has the kind of energy you just don't find in big chain gyms. It's serious, focused, and the equipment is solid. Worth every dollar."
+        </p>
+        <div class="t-author">
+          <div class="t-avatar" aria-hidden="true">J</div>
+          <div>
+            <div class="t-name" data-ds-editable="testimonial-1-name">Jamie T. <span class="placeholder-tag">placeholder</span></div>
+            <div class="t-meta">Member since [Year]</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card fade-up" style="transition-delay:.1s;" data-ds-section="testimonial-2">
+        <div class="t-quote" aria-hidden="true">"</div>
+        <p class="t-text" data-ds-editable="testimonial-2-text">
+          "I love the old-school vibe. No posturing — just people here to train hard. The coaches know their stuff and actually care about your progress."
+        </p>
+        <div class="t-author">
+          <div class="t-avatar" aria-hidden="true">R</div>
+          <div>
+            <div class="t-name" data-ds-editable="testimonial-2-name">Rachel S. <span class="placeholder-tag">placeholder</span></div>
+            <div class="t-meta">Member since [Year]</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card fade-up" style="transition-delay:.2s;" data-ds-section="testimonial-3">
+        <div class="t-quote" aria-hidden="true">"</div>
+        <p class="t-text" data-ds-editable="testimonial-3-text">
+          "As a local near Sentosa, having Legends just around the corner is a game-changer. The atmosphere is motivating every single session."
+        </p>
+        <div class="t-author">
+          <div class="t-avatar" aria-hidden="true">K</div>
+          <div>
+            <div class="t-name" data-ds-editable="testimonial-3-name">Kevin L. <span class="placeholder-tag">placeholder</span></div>
+            <div class="t-meta">Local member</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     FAQ
+══════════════════════════════ -->
+<section data-ds-section="faq" id="faq">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Common Questions</h2>
+      <div class="red-rule center"></div>
+    </div>
+
+    <div class="faq-list" role="list">
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)" data-ds-editable="faq-1-question">
+          <span>I'm visiting for the first time — what should I expect?</span>
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>Just drop in during our opening hours. Bring your workout gear and a water bottle. Our team will walk you through the facility and help you get settled. No prior booking is required for a first visit — though you're welcome to call ahead. <span class="proposed-tag">proposed copy</span></p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)" data-ds-editable="faq-2-question">
+          <span>What membership options are available?</span>
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>We offer day passes, monthly open gym memberships, and personal training intro packages. Exact pricing is confirmed at the gym — scroll to the Membership section for placeholder details, or use the enquiry form to get in touch. <span class="proposed-tag">proposed copy</span></p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)" data-ds-editable="faq-3-question">
+          <span>Do you offer a trial session or introductory visit?</span>
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>We welcome first-time visitors to experience the space before committing. Reach out via our enquiry form or call us directly to arrange an introductory session. Details are confirmed by the gym team. <span class="proposed-tag">proposed copy</span></p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)" data-ds-editable="faq-4-question">
+          <span>Is the gym suitable for beginners?</span>
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>Absolutely. While we carry the spirit of classic strength training culture, we welcome lifters at all levels. Coaches are available to guide you through fundamentals and help you build a solid foundation. <span class="proposed-tag">proposed copy</span></p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)" data-ds-editable="faq-5-question">
+          <span>How do I get in touch or make an enquiry?</span>
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>Use the enquiry form on this page, call our listed number, or message us on Instagram. All contact details shown are placeholder — they will be updated with verified information before launch. <span class="placeholder-tag">placeholder contact</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     FINAL CTA
+══════════════════════════════ -->
+<section data-ds-section="cta" id="cta">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="cta-inner fade-up">
+      <span class="section-label">Join the Community</span>
+      <h2 class="section-title" data-ds-editable="cta-title">
+        Ready to Train at Legends?
+      </h2>
+      <div class="red-rule center"></div>
+      <p class="section-sub" style="margin:0 auto 32px;" data-ds-editable="cta-subtitle">
+        Local, serious, and welcoming. Come see why Legends Old Skool Gym Sentosa is the training home for lifters in the area.
+        <span class="proposed-tag">proposed copy</span>
+      </p>
+      <div class="cta-btns">
+        <button class="btn-primary" data-ds-editable="cta-primary-btn"    onclick="openEnquiry()">Plan Your Visit</button>
+        <a      class="btn-outline"  data-ds-editable="cta-secondary-btn"  href="#pricing">View Memberships</a>
+      </div>
+      <p class="cta-note">No commitment required for your first visit. <span class="placeholder-tag">confirm with gym</span></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer data-ds-section="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <div data-ds-asset-slot="logo">
+          <img
+            class="footer-brand-logo"
+            src="assets/01-logo_gym.jpg"
+            alt="Legends Old Skool Gym Sentosa logo"
+            onerror="this.style.display='none';document.getElementById('footerLogoFb').style.display='flex';"
+          />
+          <span id="footerLogoFb" class="footer-brand-fallback" aria-hidden="true">L</span>
+        </div>
+        <div class="footer-biz-name">Legends Old Skool Gym Sentosa</div>
+        <p class="footer-tagline">Old-school strength culture. Premium local training atmosphere. <span class="proposed-tag">proposed</span></p>
+      </div>
+
+      <div>
+        <div class="footer-col-head">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#programs">Training</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#schedule">Visit &amp; Hours</a></li>
+          <li><a href="#pricing">Membership</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-head">Contact <span class="placeholder-tag">placeholder</span></div>
+        <ul class="footer-links">
+          <li><a href="#">📍 Sentosa, Singapore</a></li>
+          <li><a href="#">📞 +65 XXXX XXXX</a></li>
+          <li><a href="#">✉️ hello@legendsgym.sg</a></li>
+          <li><a href="#">📸 Instagram</a></li>
+          <li><a href="#">📘 Facebook</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <div class="footer-copy">© <span id="yr"></span> Legends Old Skool Gym Sentosa. All rights reserved.</div>
+        <div class="footer-copy" style="margin-top:5px;font-size:11px;opacity:.55;">
+          Prototype only — not production-ready. Address, contact, hours, prices, team, and review details are all placeholders.
+        </div>
+      </div>
+      <div class="footer-credits">
+        Reference photos used in this prototype only (not verified gym photos):<br>
+        "<a href="https://www.pexels.com/photo/a-modern-fitness-studio-18499502/" target="_blank" rel="noopener">Modern fitness studio</a>"
+        &amp; "<a href="https://www.pexels.com/photo/a-modern-fitness-studio-18499504/" target="_blank" rel="noopener">Pilates studio</a>"
+        by <a href="https://www.pexels.com/@lngdik23" target="_blank" rel="noopener">Lê Đức</a> on Pexels ·
+        "<a href="https://www.pexels.com/photo/people-practicing-yoga-inside-the-studio-6339494/" target="_blank" rel="noopener">Fitness class</a>"
+        by <a href="https://www.pexels.com/@pavel-danilyuk" target="_blank" rel="noopener">Pavel Danilyuk</a> on Pexels ·
+        <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════
+     ENQUIRY PANEL (prototype)
+══════════════════════════════ -->
+<div class="enquiry-overlay" id="enquiryOverlay"
+     role="dialog" aria-modal="true" aria-labelledby="eqTitle"
+     onclick="closeOnBg(event)">
+  <div class="enquiry-panel">
+    <button class="eq-close" onclick="closeEnquiry()" aria-label="Close enquiry form">✕</button>
+    <h2 class="eq-title" id="eqTitle">Plan Your Visit</h2>
+    <div class="eq-proto-note">
+      ⚠️ Prototype form — not connected yet. No data is sent or stored.
+    </div>
+    <form id="eqForm" onsubmit="submitEnquiry(event)" novalidate>
+      <div class="fg">
+        <label for="eq-name">Your Name</label>
+        <input type="text" id="eq-name" placeholder="e.g. Alex Tan" autocomplete="name">
+      </div>
+      <div class="fg">
+        <label for="eq-contact">Phone / WhatsApp / Email</label>
+        <input type="text" id="eq-contact" placeholder="Your preferred contact method" autocomplete="off">
+      </div>
+      <div class="fg">
+        <label for="eq-interest">I'm interested in…</label>
+        <select id="eq-interest">
+          <option value="">Select an option</option>
+          <option>Open Gym Membership</option>
+          <option>Day Pass</option>
+          <option>Personal Coaching</option>
+          <option>Small Group Sessions</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="eq-msg">Message (optional)</label>
+        <textarea id="eq-msg" placeholder="Any questions or preferred visit time…"></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
+        Send Enquiry
+      </button>
+    </form>
+    <div class="form-success" id="eqSuccess">
+      ✓ Thanks! In a live site, your enquiry would be sent here.<br>
+      <em style="font-size:12px;color:var(--muted);">This prototype form is not connected to any backend.</em>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  // ── Year ──
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ── Mobile nav ──
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav  = document.getElementById('mobileNav');
+  menuToggle.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  function closeNav() {
+    mobileNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  // ── Enquiry panel ──
+  function openEnquiry() {
+    document.getElementById('enquiryOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { const n = document.getElementById('eq-name'); if(n) n.focus(); }, 80);
+  }
+  function closeEnquiry() {
+    document.getElementById('enquiryOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('eqForm').style.display    = 'block';
+    document.getElementById('eqSuccess').style.display = 'none';
+  }
+  function closeOnBg(e) { if (e.target === document.getElementById('enquiryOverlay')) closeEnquiry(); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEnquiry(); });
+  function submitEnquiry(e) {
+    e.preventDefault();
+    document.getElementById('eqForm').style.display    = 'none';
+    document.getElementById('eqSuccess').style.display = 'block';
+  }
+
+  // ── FAQ accordion ──
+  function toggleFaq(btn) {
+    const item   = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  // ── Scroll fade-up ──
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => io.observe(el));
+
+  // ── Header shadow on scroll ──
+  const hdr = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    hdr.style.boxShadow = window.scrollY > 40 ? '0 2px 24px rgba(0,0,0,0.65)' : 'none';
+  }, { passive: true });
+</script>
+</body>
+</html>
