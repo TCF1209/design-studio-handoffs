@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrise Dental Studio — Friendly Dental Care in Kuala Lumpur</title>
+<style>
+:root {
+  --brand-primary: #0F766E;
+  --brand-accent: #D6A84F;
+  --surface: #FFFFFF;
+  --surface-alt: #FFF8EA;
+  --surface-teal: #E6FFFA;
+  --text: #123C3A;
+  --muted: #5E7A78;
+  --radius-card: 16px;
+  --space-section: 80px;
+  --shadow-card: 0 4px 24px rgba(15,118,110,0.09);
+  --shadow-hover: 0 10px 36px rgba(15,118,110,0.17);
+  --font-heading: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --nav-h: 68px;
+  --radius-sm: 8px;
+  --transition: 0.24s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity:1 !important; transform:none !important; }
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-body); color:var(--text); background:var(--surface); line-height:1.65; overflow-x:hidden; }
+
+h1,h2,h3,h4 { font-family:var(--font-heading); font-weight:700; line-height:1.2; color:var(--text); }
+h1 { font-size:clamp(2rem,5vw,3.2rem); }
+h2 { font-size:clamp(1.5rem,3.5vw,2.2rem); }
+h3 { font-size:1.1rem; }
+p { color:var(--muted); line-height:1.7; }
+
+.container { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+/* ── Utility ── */
+.section-label {
+  display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--brand-primary); background:var(--surface-teal);
+  padding:4px 14px; border-radius:100px; margin-bottom:14px;
+}
+.placeholder-chip {
+  display:inline-block; font-size:0.63rem; font-weight:700; letter-spacing:0.06em;
+  text-transform:uppercase; color:#6b4800; background:#FFF3CD;
+  border:1px solid var(--brand-accent); padding:2px 9px; border-radius:100px; margin-top:4px;
+}
+.btn {
+  display:inline-flex; align-items:center; gap:8px; padding:13px 28px;
+  border-radius:100px; font-size:0.93rem; font-weight:600; cursor:pointer;
+  text-decoration:none; transition:background var(--transition),box-shadow var(--transition),transform var(--transition);
+  border:none; font-family:var(--font-body);
+}
+.btn-primary { background:var(--brand-primary); color:#fff; }
+.btn-primary:hover { background:#0a5a54; box-shadow:0 6px 22px rgba(15,118,110,0.28); transform:translateY(-2px); }
+.btn-secondary { background:transparent; color:var(--brand-primary); border:2px solid var(--brand-primary); }
+.btn-secondary:hover { background:var(--surface-teal); transform:translateY(-2px); }
+.btn-accent { background:var(--brand-accent); color:#fff; }
+.btn-accent:hover { background:#b88c35; box-shadow:0 6px 22px rgba(214,168,79,0.32); transform:translateY(-2px); }
+.btn-ghost-white { background:transparent; color:#fff; border:2px solid rgba(255,255,255,0.45); }
+.btn-ghost-white:hover { background:rgba(255,255,255,0.12); border-color:#fff; }
+
+/* ── Reveal ── */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── NAV ── */
+nav {
+  position:sticky; top:0; z-index:100; height:var(--nav-h);
+  background:rgba(255,255,255,0.96); backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(15,118,110,0.09);
+}
+.nav-inner { display:flex; align-items:center; justify-content:space-between; height:100%; gap:16px; }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+.logo-mark { width:36px; height:36px; flex-shrink:0; }
+.logo-text { font-size:1rem; font-weight:700; color:var(--brand-primary); line-height:1.15; }
+.logo-text small { display:block; font-size:0.58rem; font-weight:400; color:var(--muted); letter-spacing:0.04em; }
+.nav-links { display:flex; align-items:center; gap:26px; list-style:none; }
+.nav-links a { text-decoration:none; font-size:0.86rem; font-weight:500; color:var(--text); transition:color var(--transition); }
+.nav-links a:hover { color:var(--brand-primary); }
+.nav-cta .btn { padding:10px 22px; font-size:0.85rem; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { width:24px; height:2px; background:var(--text); border-radius:2px; transition:all var(--transition); display:block; }
+.mobile-menu {
+  display:none; position:fixed; top:var(--nav-h); left:0; right:0;
+  background:var(--surface); border-bottom:1px solid rgba(15,118,110,0.08);
+  padding:14px 24px 20px; z-index:99; flex-direction:column; gap:4px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu a { text-decoration:none; font-size:0.95rem; font-weight:500; color:var(--text); padding:10px 0; border-bottom:1px solid rgba(15,118,110,0.06); }
+.mobile-menu a:last-child { border-bottom:none; color:var(--brand-primary); font-weight:700; }
+@media (max-width:780px) { .nav-links,.nav-cta { display:none; } .hamburger { display:flex; } }
+
+/* ── HERO ── */
+#hero {
+  background:linear-gradient(140deg, var(--surface) 0%, var(--surface-teal) 100%);
+  padding:calc(var(--space-section)*1.1) 0;
+  min-height:calc(100vh - var(--nav-h));
+  display:flex; align-items:center;
+}
+.hero-inner { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.hero-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:0.8rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; color:var(--brand-primary); margin-bottom:18px; }
+.hero-eyebrow::before { content:''; width:26px; height:2.5px; background:var(--brand-accent); border-radius:2px; display:block; flex-shrink:0; }
+.hero-title { margin-bottom:18px; }
+.hero-title .accent { color:var(--brand-primary); }
+.hero-sub { font-size:1.02rem; color:var(--muted); margin-bottom:34px; max-width:460px; }
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.hero-trust { display:flex; gap:20px; flex-wrap:wrap; margin-top:38px; }
+.trust-pill { display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--muted); }
+.trust-dot { width:28px; height:28px; background:var(--surface-teal); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.78rem; flex-shrink:0; }
+.hero-media-wrap { position:relative; border-radius:var(--radius-card); overflow:hidden; box-shadow:var(--shadow-card); }
+.hero-media-wrap img { width:100%; height:460px; object-fit:cover; display:block; }
+.hero-fallback { width:100%; height:460px; background:linear-gradient(135deg,var(--surface-teal) 0%,#b2e8e2 100%); display:none; align-items:center; justify-content:center; flex-direction:column; gap:10px; color:var(--muted); font-size:0.82rem; }
+.photo-credit { position:absolute; bottom:10px; left:10px; font-size:0.6rem; color:rgba(255,255,255,0.85); background:rgba(0,0,0,0.38); padding:3px 9px; border-radius:100px; backdrop-filter:blur(4px); }
+@media (max-width:860px) {
+  .hero-inner { grid-template-columns:1fr; gap:36px; }
+  .hero-media-wrap img { height:280px; }
+  .hero-fallback { height:280px; }
+}
+
+/* ── SERVICES ── */
+#services { padding:var(--space-section) 0; background:var(--surface); }
+.section-header { text-align:center; margin-bottom:50px; }
+.section-header h2 { margin-bottom:10px; }
+.section-header p { max-width:500px; margin:0 auto; }
+.services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(256px,1fr)); gap:22px; }
+.service-card {
+  background:var(--surface); border:1.5px solid rgba(15,118,110,0.09);
+  border-radius:var(--radius-card); padding:30px 26px;
+  box-shadow:var(--shadow-card);
+  transition:box-shadow var(--transition),transform var(--transition),border-color var(--transition);
+}
+.service-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-4px); border-color:rgba(15,118,110,0.22); }
+.service-icon { width:50px; height:50px; background:var(--surface-teal); border-radius:13px; display:flex; align-items:center; justify-content:center; margin-bottom:18px; color:var(--brand-primary); }
+.service-card h3 { margin-bottom:8px; }
+.service-card p { font-size:0.87rem; }
+
+/* ── TEAM ── */
+#team { padding:var(--space-section) 0; background:var(--surface-alt); }
+.team-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:26px; }
+.team-card { background:var(--surface); border-radius:var(--radius-card); overflow:hidden; box-shadow:var(--shadow-card); transition:box-shadow var(--transition),transform var(--transition); }
+.team-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-4px); }
+.team-avatar { width:100%; height:190px; background:linear-gradient(135deg,var(--surface-teal) 0%,#a8ddd8 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--brand-primary); }
+.team-avatar-label { font-size:0.68rem; color:var(--muted); font-style:italic; }
+.team-body { padding:22px 24px; }
+.team-body h3 { margin-bottom:3px; }
+.team-role { font-size:0.8rem; color:var(--brand-primary); font-weight:700; margin-bottom:10px; }
+.team-body p { font-size:0.84rem; }
+
+/* ── PATIENT JOURNEY ── */
+#journey { padding:var(--space-section) 0; background:var(--surface); }
+.journey-wrap { position:relative; }
+.journey-track { position:absolute; top:35px; left:calc(12.5% + 20px); right:calc(12.5% + 20px); height:2px; background:linear-gradient(to right,var(--brand-primary),var(--brand-accent)); opacity:0.22; }
+.journey-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; position:relative; }
+.journey-step { text-align:center; }
+.step-num { width:70px; height:70px; border-radius:50%; background:linear-gradient(135deg,var(--brand-primary) 0%,#1aa098 100%); color:#fff; font-size:1.22rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 18px; box-shadow:0 4px 18px rgba(15,118,110,0.24); position:relative; z-index:1; }
+.journey-step h3 { margin-bottom:8px; font-size:0.98rem; }
+.journey-step p { font-size:0.83rem; }
+@media (max-width:680px) { .journey-grid { grid-template-columns:1fr 1fr; gap:28px; } .journey-track { display:none; } }
+@media (max-width:400px) { .journey-grid { grid-template-columns:1fr; } }
+
+/* ── TECHNOLOGY ── */
+#technology { padding:var(--space-section) 0; background:var(--surface-teal); }
+.tech-inner { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.tech-list { list-style:none; display:flex; flex-direction:column; gap:18px; }
+.tech-list li { display:flex; gap:14px; align-items:flex-start; }
+.tech-check { width:24px; height:24px; background:var(--brand-primary); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.tech-item-title { font-weight:600; font-size:0.94rem; color:var(--text); margin-bottom:2px; }
+.tech-item-desc { font-size:0.81rem; color:var(--muted); }
+.tech-media { position:relative; border-radius:var(--radius-card); overflow:hidden; box-shadow:var(--shadow-card); }
+.tech-media img { width:100%; height:370px; object-fit:cover; display:block; }
+.tech-fallback { width:100%; height:370px; background:linear-gradient(135deg,#a8ddd7 0%,var(--surface-teal) 100%); display:none; align-items:center; justify-content:center; }
+@media (max-width:820px) { .tech-inner { grid-template-columns:1fr; gap:38px; } .tech-media img,.tech-fallback { height:250px; } }
+
+/* ── PRICING ── */
+#pricing { padding:var(--space-section) 0; background:var(--surface-alt); }
+.pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:26px; }
+.pricing-card {
+  background:var(--surface); border-radius:var(--radius-card); padding:34px 26px;
+  box-shadow:var(--shadow-card); border:1.5px solid rgba(15,118,110,0.08);
+  position:relative; transition:box-shadow var(--transition),transform var(--transition);
+}
+.pricing-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-4px); }
+.pricing-card.featured { border:2px solid var(--brand-primary); }
+.pricing-badge { position:absolute; top:-12px; left:24px; background:var(--brand-primary); color:#fff; font-size:0.68rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; padding:4px 13px; border-radius:100px; }
+.pricing-card h3 { margin-bottom:8px; }
+.pricing-card > p { font-size:0.85rem; margin-bottom:0; }
+.pricing-price { display:flex; align-items:baseline; gap:4px; margin:14px 0 6px; }
+.pricing-num { font-size:1.9rem; font-weight:700; color:var(--brand-primary); }
+.pricing-currency { font-size:1rem; font-weight:600; color:var(--muted); }
+.pricing-features { list-style:none; display:flex; flex-direction:column; gap:10px; margin:18px 0 24px; }
+.pricing-features li { display:flex; gap:9px; align-items:flex-start; font-size:0.84rem; color:var(--muted); }
+.pricing-features li::before { content:'✓'; color:var(--brand-primary); font-weight:700; flex-shrink:0; }
+.pricing-note-block { max-width:680px; margin:26px auto 0; background:#FFF3CD; border:1px solid var(--brand-accent); border-radius:var(--radius-sm); padding:14px 18px; font-size:0.8rem; color:#6b4800; text-align:center; line-height:1.6; }
+
+/* ── TESTIMONIALS ── */
+#testimonials { padding:var(--space-section) 0; background:var(--surface); }
+.testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:22px; }
+.testimonial-card { background:var(--surface-alt); border-radius:var(--radius-card); padding:26px 24px; box-shadow:var(--shadow-card); transition:box-shadow var(--transition),transform var(--transition); }
+.testimonial-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-3px); }
+.testimonial-stars { color:var(--brand-accent); font-size:0.85rem; margin-bottom:10px; }
+.testimonial-quote-mark { font-size:2.4rem; color:var(--brand-accent); line-height:1; font-family:Georgia,serif; margin-bottom:8px; }
+.testimonial-body { font-size:0.89rem; font-style:italic; line-height:1.68; margin-bottom:20px; color:var(--muted); }
+.testimonial-author { display:flex; align-items:center; gap:12px; }
+.author-initials { width:42px; height:42px; border-radius:50%; background:var(--surface-teal); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--brand-primary); font-size:0.95rem; flex-shrink:0; }
+.author-name { font-weight:600; font-size:0.87rem; color:var(--text); }
+.author-desc { font-size:0.73rem; color:var(--muted); }
+
+/* ── FAQ ── */
+#faq { padding:var(--space-section) 0; background:var(--surface-teal); }
+.faq-list { max-width:710px; margin:0 auto; display:flex; flex-direction:column; gap:11px; }
+.faq-item { background:var(--surface); border-radius:var(--radius-card); box-shadow:var(--shadow-card); overflow:hidden; border:1.5px solid transparent; transition:border-color var(--transition); }
+.faq-item.open { border-color:rgba(15,118,110,0.18); }
+.faq-btn { width:100%; padding:19px 22px; background:none; border:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; font-family:var(--font-heading); font-size:0.93rem; font-weight:600; color:var(--text); transition:color var(--transition); }
+.faq-btn:hover { color:var(--brand-primary); }
+.faq-icon { width:28px; height:28px; flex-shrink:0; background:var(--surface-teal); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--brand-primary); transition:transform var(--transition),background var(--transition); }
+.faq-item.open .faq-icon { transform:rotate(45deg); background:var(--brand-primary); color:#fff; }
+.faq-panel { max-height:0; overflow:hidden; transition:max-height 0.34s ease; }
+.faq-panel-inner { padding:0 22px 18px; font-size:0.87rem; color:var(--muted); line-height:1.72; }
+
+/* ── CONTACT ── */
+#contact { padding:var(--space-section) 0; background:var(--surface-alt); }
+.contact-inner { display:grid; grid-template-columns:1fr 1.45fr; gap:56px; align-items:start; }
+.contact-details { display:flex; flex-direction:column; gap:20px; margin-top:28px; }
+.contact-detail { display:flex; gap:14px; align-items:flex-start; }
+.contact-icon { width:42px; height:42px; background:var(--surface-teal); border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--brand-primary); flex-shrink:0; }
+.contact-detail h4 { font-size:0.76rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+.contact-detail p { font-size:0.9rem; color:var(--text); margin:0; }
+.appt-form-wrap { background:var(--surface); border-radius:var(--radius-card); padding:36px 32px; box-shadow:var(--shadow-card); }
+.appt-form-wrap h3 { margin-bottom:6px; }
+.appt-form-wrap > p { font-size:0.84rem; color:var(--muted); margin-bottom:26px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:16px; }
+.form-group label { font-size:0.8rem; font-weight:600; color:var(--text); }
+.form-group input,.form-group select,.form-group textarea { padding:11px 15px; border:1.5px solid rgba(15,118,110,0.14); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:0.88rem; color:var(--text); background:var(--surface); transition:border-color var(--transition),box-shadow var(--transition); outline:none; }
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--brand-primary); box-shadow:0 0 0 3px rgba(15,118,110,0.09); }
+.form-group textarea { resize:vertical; min-height:86px; }
+.form-submit-btn { width:100%; padding:14px; font-size:0.96rem; margin-top:4px; justify-content:center; }
+.form-disclaimer { font-size:0.7rem; color:var(--muted); text-align:center; margin-top:10px; font-style:italic; }
+.form-success { display:none; background:var(--surface-teal); border:1.5px solid var(--brand-primary); border-radius:var(--radius-card); padding:30px; text-align:center; }
+.form-success h4 { color:var(--brand-primary); margin-bottom:8px; }
+.form-success p { font-size:0.85rem; }
+.contact-photo-wrap { position:relative; border-radius:var(--radius-card); overflow:hidden; box-shadow:var(--shadow-card); margin-top:48px; }
+.contact-photo-wrap img { width:100%; height:280px; object-fit:cover; object-position:center 30%; display:block; }
+@media (max-width:820px) { .contact-inner { grid-template-columns:1fr; gap:36px; } .form-row { grid-template-columns:1fr; } .appt-form-wrap { padding:24px 18px; } }
+
+/* ── FINAL CTA ── */
+#cta { padding:calc(var(--space-section)*1.1) 0; background:linear-gradient(135deg,var(--brand-primary) 0%,#0a5a54 100%); text-align:center; }
+#cta h2 { color:#fff; margin-bottom:14px; }
+#cta p { color:rgba(255,255,255,0.72); margin-bottom:34px; max-width:440px; margin-left:auto; margin-right:auto; }
+.cta-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+#cta .section-label { background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.88); margin-bottom:16px; }
+
+/* ── FOOTER ── */
+footer { background:var(--text); padding:52px 0 28px; }
+.footer-inner { display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+.footer-brand .logo-text { color:#fff; }
+.footer-brand .logo-text small { color:rgba(255,255,255,0.4); }
+.footer-brand p { font-size:0.83rem; color:rgba(255,255,255,0.5); margin-top:12px; max-width:290px; }
+.footer-col h4 { color:#fff; font-size:0.78rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; margin-bottom:14px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.footer-col ul a { font-size:0.84rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color var(--transition); }
+.footer-col ul a:hover { color:#fff; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.09); padding-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+.footer-bottom p { font-size:0.73rem; color:rgba(255,255,255,0.35); }
+@media (max-width:680px) { .footer-inner { grid-template-columns:1fr; gap:26px; } .footer-bottom { flex-direction:column; text-align:center; } }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="#hero" class="logo" data-ds-asset-slot="logo" aria-label="Sunrise Dental Studio — Home">
+      <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="18" cy="18" r="18" fill="#E6FFFA"/>
+        <path d="M7 23 Q18 10 29 23" stroke="#0F766E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <line x1="18" y1="7" x2="18" y2="10" stroke="#D6A84F" stroke-width="2" stroke-linecap="round"/>
+        <line x1="11.5" y1="9" x2="13" y2="11.5" stroke="#D6A84F" stroke-width="1.7" stroke-linecap="round"/>
+        <line x1="24.5" y1="9" x2="23" y2="11.5" stroke="#D6A84F" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M13 22.5 Q13 26.5 15 27.5 Q17 28.5 18 26.5 Q19 28.5 21 27.5 Q23.5 26 23.5 22.5 Q23.5 19.5 21.5 19 Q19.5 18.5 18 20 Q16.5 18.5 14.5 19 Q13 19.5 13 22.5Z" fill="#0F766E" opacity="0.82"/>
+      </svg>
+      <div class="logo-text">Sunrise Dental Studio <small>Kuala Lumpur · Placeholder mark</small></div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#journey">Your Visit</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary" data-ds-editable="nav-cta">Book Appointment</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#team" onclick="closeMobileMenu()">Our Team</a>
+  <a href="#journey" onclick="closeMobileMenu()">Your Visit</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="#contact" onclick="closeMobileMenu()">Book Appointment →</a>
+</div>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section id="hero" data-ds-section="hero" aria-label="Hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content reveal">
+        <div class="hero-eyebrow">Friendly private dental care · Kuala Lumpur</div>
+        <h1 class="hero-title" data-ds-editable="hero-title">
+          Gentle dental care<br>for <span class="accent">everyday smiles</span>
+        </h1>
+        <p class="hero-sub" data-ds-editable="hero-subtitle">
+          Whether you're visiting for the first time or bringing the whole family, we make every appointment feel calm, clear, and comfortable.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary" data-ds-editable="primary-cta">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Request an Appointment
+          </a>
+          <a href="#services" class="btn btn-secondary" data-ds-editable="secondary-cta">Explore Services</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-pill"><div class="trust-dot" aria-hidden="true">🏠</div> Private clinic environment</div>
+          <div class="trust-pill"><div class="trust-dot" aria-hidden="true">👨‍👩‍👧</div> Family-friendly</div>
+          <div class="trust-pill"><div class="trust-dot" aria-hidden="true">💬</div> Clear, honest care</div>
+        </div>
+      </div>
+      <div class="hero-media-wrap reveal" data-ds-asset-slot="hero-media" style="transition-delay:0.12s">
+        <img
+          src="assets/01-pexels-305567-modern-dental-clinic-interior.jpg"
+          alt="Prototype reference photo: Modern dental room with bright clinical equipment — not a verified Sunrise Dental Studio facility."
+          loading="eager"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="hero-fallback" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.2" opacity="0.35"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Clinic image placeholder</span>
+        </div>
+        <div class="photo-credit">Prototype reference photo · Daniel Frank on Pexels · Not a verified facility</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" data-ds-section="services" aria-label="Services overview">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">What we offer</span>
+      <h2 data-ds-editable="services-title">Caring for you and your family</h2>
+      <p>From routine check-ups to smile consultations, we offer a welcoming environment for patients of all ages.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" data-ds-editable="program-card-1-title">
+        <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Preventive Care</h3>
+        <p>Regular check-ups, cleans, and hygiene guidance to help keep your smile healthy at every life stage.</p>
+      </div>
+      <div class="service-card reveal" data-ds-editable="program-card-2-title" style="transition-delay:0.06s">
+        <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Family Visits</h3>
+        <p>A relaxed setting for children, adults, and seniors — we're happy to coordinate family appointment slots.</p>
+      </div>
+      <div class="service-card reveal" data-ds-editable="program-card-3-title" style="transition-delay:0.12s">
+        <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+        <h3>Smile Consultations</h3>
+        <p>Explore your options at your own pace. We listen first, then share what might suit your needs — no pressure.</p>
+      </div>
+      <div class="service-card reveal" data-ds-editable="program-card-4-title">
+        <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Restorative Dentistry</h3>
+        <p>Support for teeth that need extra care. Our team explains all options clearly before proceeding. <span class="placeholder-chip">Placeholder — confirm services</span></p>
+      </div>
+      <div class="service-card reveal" data-ds-editable="program-card-5-title" style="transition-delay:0.06s">
+        <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+        <h3>Children's Dentistry</h3>
+        <p>A gentle, friendly introduction to dental visits for younger patients — designed to feel comfortable from the start.</p>
+      </div>
+      <div class="service-card reveal" data-ds-editable="program-card-6-title" style="transition-delay:0.12s">
+        <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3>Comfort-Focused Approach</h3>
+        <p>For patients who feel anxious about dental visits — we go at your pace and listen to what you need most.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section id="team" data-ds-section="coaches" aria-label="Our care team">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Our care team</span>
+      <h2 data-ds-editable="team-title">Meet the team</h2>
+      <p>Our dentists and support staff are here to make your visit feel easy — before, during, and after every appointment.</p>
+      <div style="margin-top:10px"><span class="placeholder-chip">All profiles are placeholders — to be added by clinic</span></div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal" data-ds-editable="coach-card-1-title">
+        <div class="team-avatar" data-ds-asset-slot="coach-photo-1">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.2" opacity="0.55" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="team-avatar-label">Photo placeholder</span>
+        </div>
+        <div class="team-body">
+          <div class="placeholder-chip">Placeholder profile</div>
+          <h3 style="margin-top:8px">[Placeholder Dentist Name]</h3>
+          <div class="team-role">[Placeholder — Principal Dentist]</div>
+          <p>Credentials, specialties, and experience to be confirmed with the clinic. <span class="placeholder-chip">Unverified</span></p>
+        </div>
+      </div>
+      <div class="team-card reveal" data-ds-editable="coach-card-2-title" style="transition-delay:0.08s">
+        <div class="team-avatar" data-ds-asset-slot="coach-photo-2">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.2" opacity="0.55" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="team-avatar-label">Photo placeholder</span>
+        </div>
+        <div class="team-body">
+          <div class="placeholder-chip">Placeholder profile</div>
+          <h3 style="margin-top:8px">[Placeholder Dentist Name]</h3>
+          <div class="team-role">[Placeholder — Associate Dentist]</div>
+          <p>Credentials, specialties, and experience to be confirmed with the clinic. <span class="placeholder-chip">Unverified</span></p>
+        </div>
+      </div>
+      <div class="team-card reveal" data-ds-editable="coach-card-3-title" style="transition-delay:0.16s">
+        <div class="team-avatar" data-ds-asset-slot="coach-photo-3">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.2" opacity="0.55" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="team-avatar-label">Photo placeholder</span>
+        </div>
+        <div class="team-body">
+          <div class="placeholder-chip">Placeholder profile</div>
+          <h3 style="margin-top:8px">[Placeholder Name]</h3>
+          <div class="team-role">[Placeholder — Care Coordinator]</div>
+          <p>Role, background, and contact details to be confirmed with the clinic. <span class="placeholder-chip">Unverified</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PATIENT JOURNEY ===== -->
+<section id="journey" data-ds-section="schedule" aria-label="Patient journey">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Your visit</span>
+      <h2 data-ds-editable="journey-title">From hello to happy smile</h2>
+      <p>We keep things simple, clear, and at your pace — every step of the way.</p>
+    </div>
+    <div class="journey-wrap">
+      <div class="journey-track" aria-hidden="true"></div>
+      <div class="journey-grid">
+        <div class="journey-step reveal" data-ds-editable="journey-step-1">
+          <div class="step-num" aria-label="Step 1">1</div>
+          <h3>Say Hello</h3>
+          <p>Reach out by phone or form. Our reception team will help you find a time that works for you.</p>
+        </div>
+        <div class="journey-step reveal" data-ds-editable="journey-step-2" style="transition-delay:0.08s">
+          <div class="step-num" aria-label="Step 2">2</div>
+          <h3>Comfort-First Consultation</h3>
+          <p>We take time to understand how you're feeling and what you'd like from your visit — no rush, no pressure.</p>
+        </div>
+        <div class="journey-step reveal" data-ds-editable="journey-step-3" style="transition-delay:0.16s">
+          <div class="step-num" aria-label="Step 3">3</div>
+          <h3>Clear Care Plan</h3>
+          <p>If any treatment is recommended, we explain your options in plain language before anything is agreed. <span class="placeholder-chip">Proposed</span></p>
+        </div>
+        <div class="journey-step reveal" data-ds-editable="journey-step-4" style="transition-delay:0.24s">
+          <div class="step-num" aria-label="Step 4">4</div>
+          <h3>Ongoing Support</h3>
+          <p>We're here for regular check-ins and follow-up care, keeping your smile supported between visits. <span class="placeholder-chip">Proposed</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TECHNOLOGY ===== -->
+<section id="technology" data-ds-section="facilities" aria-label="Clinic environment">
+  <div class="container">
+    <div class="tech-inner">
+      <div class="reveal">
+        <span class="section-label">Our environment</span>
+        <h2 data-ds-editable="tech-title" style="margin:14px 0 14px">Designed for clarity and comfort</h2>
+        <p style="margin-bottom:26px">Our clinic space is designed to feel calm and welcoming. We aim to be transparent about every step from your first visit to your final check.</p>
+        <ul class="tech-list">
+          <li>
+            <div class="tech-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <div class="tech-item-title">Modern consultation space</div>
+              <div class="tech-item-desc">A clean, well-lit environment designed to help you feel relaxed and at ease. <span class="placeholder-chip">Placeholder — confirm facility details</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="tech-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <div class="tech-item-title">Up-to-date dental equipment</div>
+              <div class="tech-item-desc">We work with modern equipment to support accurate and comfortable care. <span class="placeholder-chip">Placeholder — confirm equipment details</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="tech-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <div class="tech-item-title">Hygiene and cleanliness</div>
+              <div class="tech-item-desc">We follow clinical hygiene procedures throughout the clinic at all times. <span class="placeholder-chip">Placeholder — confirm certification details</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="tech-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <div class="tech-item-title">Digital patient records</div>
+              <div class="tech-item-desc">Patient records and notes managed digitally for clarity and continuity of care. <span class="placeholder-chip">Proposed</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="tech-media reveal" data-ds-asset-slot="facility-photo-1" style="transition-delay:0.12s">
+        <img
+          src="assets/02-pexels-7789610-healthcare-consultation-room.jpg"
+          alt="Prototype reference photo: Minimalist healthcare consultation room — not a verified Sunrise Dental Studio facility."
+          loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="tech-fallback" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.2" opacity="0.35"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="photo-credit">Prototype reference photo · Ivan Babydov on Pexels · Not a verified facility</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing" data-ds-section="pricing" aria-label="Pricing notes">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Pricing</span>
+      <h2 data-ds-editable="pricing-title">Clear, fair pricing</h2>
+      <p>We believe you should know what to expect before anything begins. All figures below are placeholders — please confirm all fees directly with the clinic.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal" data-ds-editable="pricing-card-1">
+        <h3>Initial Consultation</h3>
+        <p>A relaxed first appointment to discuss your dental health and any concerns you may have.</p>
+        <div class="pricing-price"><span class="pricing-currency">RM</span><span class="pricing-num" data-ds-editable="pricing-card-1-price">–––</span></div>
+        <div><span class="placeholder-chip">Placeholder pricing — confirm with clinic</span></div>
+        <ul class="pricing-features">
+          <li>Oral health check</li>
+          <li>X-rays if required <small style="color:var(--muted)">(confirm)</small></li>
+          <li>Personalised care discussion</li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary" style="width:100%;justify-content:center">Book a Consultation</a>
+      </div>
+      <div class="pricing-card featured reveal" data-ds-editable="pricing-card-2" style="transition-delay:0.08s">
+        <div class="pricing-badge">Popular</div>
+        <h3>Preventive Check &amp; Clean</h3>
+        <p>Regular check-up and professional clean for ongoing dental health and peace of mind.</p>
+        <div class="pricing-price"><span class="pricing-currency">RM</span><span class="pricing-num" data-ds-editable="pricing-card-2-price">–––</span></div>
+        <div><span class="placeholder-chip">Placeholder pricing — confirm with clinic</span></div>
+        <ul class="pricing-features">
+          <li>Full examination</li>
+          <li>Scale &amp; polish clean</li>
+          <li>Oral hygiene guidance</li>
+          <li>Next visit planning</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center">Request Appointment</a>
+      </div>
+      <div class="pricing-card reveal" data-ds-editable="pricing-card-3" style="transition-delay:0.16s">
+        <h3>Family Visit</h3>
+        <p>Combined appointment slot for families — speak to us for scheduling options and availability.</p>
+        <div class="pricing-price"><span class="pricing-currency">RM</span><span class="pricing-num" data-ds-editable="pricing-card-3-price">–––</span></div>
+        <div><span class="placeholder-chip">Placeholder pricing — confirm with clinic</span></div>
+        <ul class="pricing-features">
+          <li>Multiple patient check-ups</li>
+          <li>Child-friendly appointments</li>
+          <li>Flexible scheduling <small style="color:var(--muted)">(confirm)</small></li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary" style="width:100%;justify-content:center">Enquire Now</a>
+      </div>
+    </div>
+    <div class="pricing-note-block reveal">
+      <strong>Note:</strong> All prices are placeholder values for prototype review only. Insurance acceptance, payment plans, and financing options are not confirmed. Please contact the clinic directly for accurate fees.
+      <br><span class="placeholder-chip" style="margin-top:6px">Placeholder — all pricing to be confirmed with Sunrise Dental Studio</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials" data-ds-section="outcomes" aria-label="Patient feedback">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Patient feedback</span>
+      <h2 data-ds-editable="testimonials-title">What patients say</h2>
+      <p>Placeholder testimonials shown for prototype layout only. Real patient reviews will replace these once verified by the clinic.</p>
+      <div style="margin-top:10px"><span class="placeholder-chip">All feedback below is placeholder — not verified patient reviews</span></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal" data-ds-editable="testimonial-1">
+        <div class="placeholder-chip" style="margin-bottom:12px">Placeholder testimonial</div>
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <div class="testimonial-quote-mark" aria-hidden="true">"</div>
+        <p class="testimonial-body">[Placeholder] The team made me feel completely at ease from the moment I walked in. I really appreciated the clear explanations and calm pace.</p>
+        <div class="testimonial-author">
+          <div class="author-initials" aria-hidden="true">A</div>
+          <div>
+            <div class="author-name">[Placeholder Patient Name]</div>
+            <div class="author-desc">Kuala Lumpur · Placeholder review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-ds-editable="testimonial-2" style="transition-delay:0.08s">
+        <div class="placeholder-chip" style="margin-bottom:12px">Placeholder testimonial</div>
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <div class="testimonial-quote-mark" aria-hidden="true">"</div>
+        <p class="testimonial-body">[Placeholder] Brought my children for their first check-up and the whole experience was wonderfully handled. They left happy and without a fuss!</p>
+        <div class="testimonial-author">
+          <div class="author-initials" aria-hidden="true">B</div>
+          <div>
+            <div class="author-name">[Placeholder Patient Name]</div>
+            <div class="author-desc">Kuala Lumpur · Placeholder review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-ds-editable="testimonial-3" style="transition-delay:0.16s">
+        <div class="placeholder-chip" style="margin-bottom:12px">Placeholder testimonial</div>
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <div class="testimonial-quote-mark" aria-hidden="true">"</div>
+        <p class="testimonial-body">[Placeholder] I usually feel anxious at the dentist, but the consultation was relaxed and unhurried. Everything was explained clearly. Will be returning.</p>
+        <div class="testimonial-author">
+          <div class="author-initials" aria-hidden="true">C</div>
+          <div>
+            <div class="author-name">[Placeholder Patient Name]</div>
+            <div class="author-desc">Kuala Lumpur · Placeholder review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" data-ds-section="faq" aria-label="Frequently asked questions">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Common questions</span>
+      <h2 data-ds-editable="faq-title">Questions we often hear</h2>
+      <p>A few things patients often ask before their first visit. Get in touch for anything else.</p>
+    </div>
+    <div class="faq-list" role="list">
+
+      <div class="faq-item" data-ds-editable="faq-1-question" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          Where is Sunrise Dental Studio located?
+          <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel"><div class="faq-panel-inner">We are located in Kuala Lumpur. The full address will be listed here once confirmed. <span class="placeholder-chip">Placeholder address — to be confirmed by clinic</span></div></div>
+      </div>
+
+      <div class="faq-item" data-ds-editable="faq-2-question" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          What are your opening hours?
+          <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel"><div class="faq-panel-inner">Our opening hours will be confirmed here soon. <span class="placeholder-chip">Placeholder — e.g. Mon–Fri 9am–6pm, Sat 9am–1pm — to be confirmed</span></div></div>
+      </div>
+
+      <div class="faq-item" data-ds-editable="faq-3-question" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          I feel nervous about dental visits — is that okay?
+          <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel"><div class="faq-panel-inner">Absolutely — you're in good company. Many of our patients feel anxious, and we design every consultation to be calm, unhurried, and completely pressure-free. Just let us know when you book, and we'll do what we can to make it easier.</div></div>
+      </div>
+
+      <div class="faq-item" data-ds-editable="faq-4-question" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          Is the clinic suitable for children?
+          <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel"><div class="faq-panel-inner">Yes — we welcome children and aim to make their first dental experiences positive and comfortable. Ask us about family scheduling when you get in touch. <span class="placeholder-chip">Proposed — confirm child age range with clinic</span></div></div>
+      </div>
+
+      <div class="faq-item" data-ds-editable="faq-5-question" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          What payment methods do you accept?
+          <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel"><div class="faq-panel-inner">Payment methods, insurance panels, and instalment options are to be confirmed with the clinic. <span class="placeholder-chip">Placeholder — confirm payment and insurance details</span></div></div>
+      </div>
+
+      <div class="faq-item" data-ds-editable="faq-6-question" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          How do I book my first appointment?
+          <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel"><div class="faq-panel-inner">Use the appointment form on this page, or call us directly. We'll get back to you to confirm your preferred date and time. Online booking link to be confirmed. <span class="placeholder-chip">Placeholder — confirm booking method with clinic</span></div></div>
+      </div>
+
+      <div class="faq-item" data-ds-editable="faq-7-question" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          Do you see patients for urgent dental concerns?
+          <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel"><div class="faq-panel-inner">Urgent and emergency availability is to be confirmed with the clinic. If you have an immediate concern, please call us directly. <span class="placeholder-chip">Placeholder — confirm emergency availability with clinic</span></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" data-ds-section="contact" aria-label="Contact and appointment">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="reveal">
+        <span class="section-label">Get in touch</span>
+        <h2 data-ds-editable="contact-title" style="margin-bottom:10px">We'd love to hear from you</h2>
+        <p>Drop us a message or call us directly. Our team will get back to you to confirm your appointment.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <h4>Address</h4>
+              <p data-ds-editable="contact-address">[Placeholder address — Kuala Lumpur, Malaysia]</p>
+              <span class="placeholder-chip">Placeholder — to be confirmed</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.47 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l1.86-1.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <h4>Phone</h4>
+              <p data-ds-editable="contact-phone">[Placeholder phone number]</p>
+              <span class="placeholder-chip">Placeholder — to be confirmed</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <h4>Opening Hours</h4>
+              <p data-ds-editable="contact-hours">[Placeholder — e.g. Mon–Fri: 9:00am – 6:00pm]</p>
+              <p style="font-size:0.8rem;color:var(--muted)">[Placeholder — Sat, Sun &amp; PH hours to be confirmed]</p>
+              <span class="placeholder-chip">Placeholder — to be confirmed</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <h4>Email</h4>
+              <p data-ds-editable="contact-email">[Placeholder email address]</p>
+              <span class="placeholder-chip">Placeholder — to be confirmed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <div class="appt-form-wrap" id="form-wrap">
+          <h3>Request an Appointment</h3>
+          <p>Fill in your details and we'll be in touch to confirm. This is a prototype form — no data is submitted.</p>
+          <form id="appt-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-name">Full Name <span style="color:var(--brand-primary)" aria-hidden="true">*</span></label>
+                <input type="text" id="f-name" name="name" placeholder="Your full name" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="f-contact">Phone or Email <span style="color:var(--brand-primary)" aria-hidden="true">*</span></label>
+                <input type="text" id="f-contact" name="contact" placeholder="How to reach you" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-service">Preferred Visit Type</label>
+              <select id="f-service" name="service">
+                <option value="">— Select a service —</option>
+                <option>Initial Consultation</option>
+                <option>Preventive Check &amp; Clean</option>
+                <option>Family Visit</option>
+                <option>Smile Consultation</option>
+                <option>Children's Dentistry</option>
+                <option>Other / Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-msg">Anything we should know?</label>
+              <textarea id="f-msg" name="message" placeholder="Tell us about any concerns, preferred dates, or anything that would make your visit more comfortable…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit-btn" data-ds-editable="form-submit-cta">Send Appointment Request</button>
+            <p class="form-disclaimer">This form is for prototype review only. No data is submitted, stored, or sent. <span class="placeholder-chip" style="vertical-align:middle">Prototype — local state only · No backend</span></p>
+          </form>
+          <div class="form-success" id="form-success" role="alert" aria-live="polite">
+            <div style="font-size:2.5rem;margin-bottom:10px" aria-hidden="true">✅</div>
+            <h4>Thanks — we'll be in touch!</h4>
+            <p style="margin-top:8px">Prototype only — no appointment has been submitted. In the live site, a team member would follow up to confirm your visit time.</p>
+            <span class="placeholder-chip" style="margin-top:12px;display:inline-block">Prototype form · Local state only · No backend connection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Reception photo -->
+    <div class="contact-photo-wrap reveal" data-ds-asset-slot="gallery-image-1" style="margin-top:52px">
+      <img
+        src="assets/03-pexels-6809658-friendly-clinic-reception.jpg"
+        alt="Prototype reference photo: Person at a modern clinic reception counter — not a verified Sunrise Dental Studio facility, staff member, or patient."
+        loading="lazy"
+        onerror="this.parentElement.style.display='none'">
+      <div class="photo-credit" style="font-size:0.63rem">Prototype reference photo · Pavel Danilyuk on Pexels · Not a verified Sunrise Dental Studio facility or staff member</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="cta" data-ds-section="cta" aria-label="Final call to action">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Take the first step</span>
+      <h2 data-ds-editable="cta-title">Ready to plan a calmer<br>dental visit?</h2>
+      <p data-ds-editable="cta-subtitle">There's no pressure — just a friendly conversation to understand what you need. We're here whenever you're ready.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn btn-accent" data-ds-editable="cta-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Request an Appointment
+        </a>
+        <a href="#faq" class="btn btn-ghost-white" data-ds-editable="cta-secondary">Read Common Questions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="logo" aria-label="Sunrise Dental Studio — Back to top" data-ds-asset-slot="logo">
+          <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="18" fill="rgba(255,255,255,0.08)"/>
+            <path d="M7 23 Q18 10 29 23" stroke="#7de8e0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <line x1="18" y1="7" x2="18" y2="10" stroke="#D6A84F" stroke-width="2" stroke-linecap="round"/>
+            <line x1="11.5" y1="9" x2="13" y2="11.5" stroke="#D6A84F" stroke-width="1.7" stroke-linecap="round"/>
+            <line x1="24.5" y1="9" x2="23" y2="11.5" stroke="#D6A84F" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M13 22.5 Q13 26.5 15 27.5 Q17 28.5 18 26.5 Q19 28.5 21 27.5 Q23.5 26 23.5 22.5 Q23.5 19.5 21.5 19 Q19.5 18.5 18 20 Q16.5 18.5 14.5 19 Q13 19.5 13 22.5Z" fill="#7de8e0" opacity="0.65"/>
+          </svg>
+          <div class="logo-text">Sunrise Dental Studio <small>Kuala Lumpur · Placeholder mark</small></div>
+        </a>
+        <p>A friendly private dental clinic in Kuala Lumpur, designed to feel calm, clear, and welcoming for patients and families of all ages.</p>
+        <p style="margin-top:8px;font-size:0.73rem;color:rgba(255,255,255,0.28)">[Placeholder address, phone &amp; email — confirm with clinic]</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Preventive Care</a></li>
+          <li><a href="#services">Family Visits</a></li>
+          <li><a href="#services">Smile Consultations</a></li>
+          <li><a href="#services">Children's Dentistry</a></li>
+          <li><a href="#services">Restorative Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clinic</h4>
+        <ul>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#journey">Your Visit</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Sunrise Dental Studio · Kuala Lumpur · <span style="color:rgba(255,255,255,0.2)">[All contact details are placeholders]</span></p>
+      <p>Prototype — not a live website. No booking, payment, or backend integration active.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── MOBILE MENU ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', open);
+});
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', e => {
+  if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMobileMenu();
+});
+
+// ── FAQ ACCORDION ──
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const panel = item.querySelector('.faq-panel');
+    const isOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-panel').style.maxHeight = '0';
+      i.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+    });
+    // open clicked if was closed
+    if (!isOpen) {
+      item.classList.add('open');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+// ── APPOINTMENT FORM ──
+document.getElementById('appt-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  const contact = document.getElementById('f-contact').value.trim();
+  if (!name) { document.getElementById('f-name').focus(); return; }
+  if (!contact) { document.getElementById('f-contact').focus(); return; }
+  document.getElementById('appt-form').style.display = 'none';
+  const success = document.getElementById('form-success');
+  success.style.display = 'block';
+  success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+// ── REVEAL ON SCROLL ──
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+}
+</script>
+</body>
+</html>

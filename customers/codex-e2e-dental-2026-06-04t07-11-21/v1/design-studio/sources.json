@@ -1,0 +1,196 @@
+{
+  "approvedSourceVersionIds": [
+    "sv_design_studio_engineering_constraints_2026_05_27",
+    "sv_design_studio_legal_scope_limits_2026_05_27",
+    "sv_design_studio_product_positioning_2026_05_27",
+    "sv_design_studio_pricing_offers_2026_05_27",
+    "sv_design_studio_design_system_2026_05_27",
+    "sv_design_studio_brand_voice_2026_05_27"
+  ],
+  "projectAssets": [
+    {
+      "assetId": "design_asset_mpz5q2qu_db8239b1",
+      "kind": "photo",
+      "fileName": "pexels-7789610-healthcare-consultation-room.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 152475,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpz5q2qu_db8239b1?tenantId=tenant_duocode_design_studio&projectId=design_project_mpz5pub9",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "Minimalist office interior featuring a desk with chairs, suitable for healthcare or office settings.",
+        "blobAccess": "private",
+        "height": 3840,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "Ivan Babydov",
+        "photographerUrl": "https://www.pexels.com/@babydov",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "7789610",
+        "searchQuery": "healthcare consultation room",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mpz5ppbv_7pk069oe",
+        "sourceUrl": "https://www.pexels.com/photo/white-wooden-table-with-chairs-7789610/",
+        "sourcedAt": "2026-06-04T07:11:40.587Z",
+        "width": 5760
+      }
+    },
+    {
+      "assetId": "design_asset_mpz5q0h9_05d6a195",
+      "kind": "photo",
+      "fileName": "pexels-6809658-friendly-clinic-reception.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 179270,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpz5q0h9_05d6a195?tenantId=tenant_duocode_design_studio&projectId=design_project_mpz5pub9",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "A man consults a receptionist in a modern clinic setting with contemporary design.",
+        "blobAccess": "private",
+        "height": 3584,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "Pavel Danilyuk",
+        "photographerUrl": "https://www.pexels.com/@pavel-danilyuk",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "6809658",
+        "searchQuery": "friendly clinic reception",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mpz5ppbv_7pk069oe",
+        "sourceUrl": "https://www.pexels.com/photo/man-talking-to-assistant-at-reception-of-dentist-clinic-6809658/",
+        "sourcedAt": "2026-06-04T07:11:38.289Z",
+        "width": 5369
+      }
+    },
+    {
+      "assetId": "design_asset_mpz5pybr_148bb283",
+      "kind": "photo",
+      "fileName": "pexels-305567-modern-dental-clinic-interior.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 81646,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mpz5pybr_148bb283?tenantId=tenant_duocode_design_studio&projectId=design_project_mpz5pub9",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "Bright and clean modern dental clinic room with advanced dental equipment.",
+        "blobAccess": "private",
+        "height": 2592,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "Daniel Frank",
+        "photographerUrl": "https://www.pexels.com/@fr3nks",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "305567",
+        "searchQuery": "modern dental clinic interior",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mpz5ppbv_7pk069oe",
+        "sourceUrl": "https://www.pexels.com/photo/white-dental-equipment-near-wall-305567/",
+        "sourcedAt": "2026-06-04T07:11:35.045Z",
+        "width": 3888
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citationKey": "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-FGVx9mmG5etWuhoZ2X1zHc",
+      "providerMode": "openai",
+      "score": 0.289,
+      "sourceDocumentId": "src_design_studio_engineering_constraints",
+      "sourceVersionId": "sv_design_studio_engineering_constraints_2026_05_27",
+      "title": "DuoCode Design Studio Engineering Constraints"
+    },
+    {
+      "citationKey": "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-C4M26THWTr46UN8obHYf8k",
+      "providerMode": "openai",
+      "score": 0.2213,
+      "sourceDocumentId": "src_design_studio_legal_scope_limits",
+      "sourceVersionId": "sv_design_studio_legal_scope_limits_2026_05_27",
+      "title": "DuoCode Design Studio Legal And Scope Limits"
+    },
+    {
+      "citationKey": "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-6Do2FZYT7byae2rTyiSfaK",
+      "providerMode": "openai",
+      "score": 0.1792,
+      "sourceDocumentId": "src_design_studio_product_positioning",
+      "sourceVersionId": "sv_design_studio_product_positioning_2026_05_27",
+      "title": "DuoCode Design Studio Product Positioning"
+    },
+    {
+      "citationKey": "src_design_studio_pricing_offers:sv_design_studio_pricing_offers_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-XBVnMB7LLyUgrwhEBPZxRk",
+      "providerMode": "openai",
+      "score": 0.1682,
+      "sourceDocumentId": "src_design_studio_pricing_offers",
+      "sourceVersionId": "sv_design_studio_pricing_offers_2026_05_27",
+      "title": "DuoCode Design Studio Pricing And Offers"
+    },
+    {
+      "citationKey": "src_design_studio_design_system:sv_design_studio_design_system_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-8Pt6PG8u12YrjPUzW1sf2h",
+      "providerMode": "openai",
+      "score": 0.146,
+      "sourceDocumentId": "src_design_studio_design_system",
+      "sourceVersionId": "sv_design_studio_design_system_2026_05_27",
+      "title": "DuoCode Design Studio Design System Rules"
+    },
+    {
+      "citationKey": "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-5FmGZg5qtHnErxmhm5aLuf",
+      "providerMode": "openai",
+      "score": 0.1271,
+      "sourceDocumentId": "src_design_studio_brand_voice",
+      "sourceVersionId": "sv_design_studio_brand_voice_2026_05_27",
+      "title": "DuoCode Design Studio Brand Voice"
+    }
+  ],
+  "sourceBackedClaims": [
+    {
+      "citationKeys": [
+        "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27"
+      ],
+      "claim": "A single HTML prototype must not require npm install and must not embed secrets; this worker brief should therefore keep the artifact as one HTML file with inline CSS/JS only."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "Design Studio may propose copy, layout, interaction ideas, and prototype behavior, but must not present proposals as medical, legal, financial, security, or compliance advice."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27",
+        "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27"
+      ],
+      "claim": "Generated artifacts are draft deliverables until reviewed, and publishing requires recorded approval; the worker should avoid production-readiness or publish claims."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "Unsupported customer or product claims should be refused, clarified, or labelled as a design proposal; for this dental website, unsupported clinic details, prices, testimonials, hours, phone, and medical claims must remain placeholders."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "The artifact must not claim live backend behavior unless it calls a real approved endpoint; this prototype should use only local UI states for forms and CTAs."
+    }
+  ],
+  "forbiddenClaims": [
+    "Do not claim a verified street address for Sunrise Dental Studio; use a placeholder address label only.",
+    "Do not claim a real phone number, WhatsApp number, email address, or operating hours; use placeholder labels only.",
+    "Do not claim real treatment prices, payment plans, insurance acceptance, or package offers; use placeholder pricing labels only.",
+    "Do not claim dentist names, credentials, registrations, years of experience, awards, or specialties unless supplied later by the customer.",
+    "Do not make unsupported medical claims such as pain-free treatment, guaranteed outcomes, safety certifications, sterilisation standards, diagnostic accuracy, emergency availability, or suitability for specific conditions.",
+    "Do not present testimonials as real patient feedback; all testimonials must be labelled placeholders.",
+    "Do not imply Pexels/reference photos show Sunrise Dental Studio’s real clinic, staff, patients, facilities, equipment, procedures, or events.",
+    "Do not build or imply working authentication, payment, booking backend, database writes, CRM/email integrations, maps integrations, production deployment, or live appointment confirmation.",
+    "Do not include private credentials, secrets, staff contact details, or unpublished customer data."
+  ]
+}
