@@ -1,0 +1,23 @@
+{
+  "artifactId": "design_artifact_design_worker_run_mq11vklo",
+  "tier": "single_html",
+  "entrypoint": "prototype.html",
+  "files": [
+    {
+      "path": "prototype.html",
+      "sha256": "d7274ebe2cf9bfbba2407fe6bf39921f0bf39f7f5ce5d23d64ebd10b47d2010d",
+      "byteSize": 62948,
+      "contentType": "text/html"
+    }
+  ],
+  "screenshots": [],
+  "provider": {
+    "workerProvider": "claude_managed",
+    "providerSessionId": "sesn_01DV6Z8GBNgu4uY8YBYjUMy3",
+    "agentId": "agent_018nwJ6b5W9p9ZKrD5beRsKz",
+    "environmentId": "env_017Pe4DLurvfWaY9WXz9Nr1U",
+    "agentConfigVersion": "v2",
+    "permissionPolicyVersion": "design-studio-permission-v1"
+  },
+  "createdAt": "2026-06-05T15:10:55.054Z"
+}

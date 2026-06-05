@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>满汉全席 — 专业补习中心</title>
+  <meta name="description" content="满汉全席补习中心，为每一位学生提供清晰的学习规划与专业辅导支持。（内容为设计原型，详情待确认）">
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --brand-primary: #16C7C7;
+      --brand-accent:  #0DA8A8;
+      --surface:       #FFFFFF;
+      --surface-alt:   #E8FBFB;
+      --text:          #0F172A;
+      --muted:         #64748B;
+      --radius-card:   16px;
+      --space-section: 84px;
+      --shadow-card:   0 4px 24px rgba(22,199,199,.10), 0 1px 4px rgba(15,23,42,.06);
+      --font-heading:  Georgia, 'STSong', 'SimSun', serif;
+      --font-body:     -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font-body); cursor: pointer; }
+
+    /* ============================================================
+       LAYOUT HELPERS
+    ============================================================ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .text-center { text-align: center; }
+
+    /* ============================================================
+       TYPOGRAPHY HELPERS
+    ============================================================ */
+    .section-overline {
+      display: block;
+      font-size: .77rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: .93rem;
+      max-width: 540px;
+      line-height: 1.85;
+    }
+    .section-hd-center {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .section-hd-center .section-desc { margin: 0 auto; }
+    .cyan-bar {
+      width: 44px; height: 3px;
+      background: var(--brand-primary);
+      border-radius: 2px;
+      margin: 14px auto 0;
+    }
+    .cyan-bar.left { margin: 14px 0 0; }
+    .ph-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .68rem;
+      font-weight: 600;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      border-radius: 4px;
+      padding: 2px 7px;
+      vertical-align: middle;
+      margin-left: 5px;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 26px;
+      border-radius: 9px;
+      font-size: .9rem;
+      font-weight: 600;
+      border: 2px solid transparent;
+      transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+    }
+    .btn-primary {
+      background: var(--brand-primary);
+      color: #fff;
+      border-color: var(--brand-primary);
+    }
+    .btn-primary:hover {
+      background: var(--brand-accent);
+      border-color: var(--brand-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(22,199,199,.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--brand-primary);
+      border-color: var(--brand-primary);
+    }
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      transform: translateY(-1px);
+    }
+    .btn:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 3px; }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.in-view { opacity: 1; transform: none; }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header[data-ds-section="header"] {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(22,199,199,.18);
+      transition: box-shadow .3s;
+    }
+    header[data-ds-section="header"].scrolled {
+      box-shadow: 0 2px 16px rgba(15,23,42,.08);
+    }
+    .hdr-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    /* Logo */
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo-img-el {
+      width: 44px; height: 44px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid rgba(22,199,199,.2);
+    }
+    .logo-fb {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      background: var(--brand-primary);
+      border-radius: 8px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .logo-txt {
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: .05em;
+    }
+    /* Nav */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .main-nav a {
+      font-size: .87rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color .2s;
+      white-space: nowrap;
+    }
+    .main-nav a:hover { color: var(--brand-primary); }
+    .main-nav a:focus-visible { outline: 2px solid var(--brand-primary); border-radius: 3px; }
+    .hdr-cta { flex-shrink: 0; }
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 8px;
+      border-radius: 7px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mob-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--surface);
+      border-top: 1px solid var(--surface-alt);
+    }
+    .mob-nav.open { display: flex; }
+    .mob-nav a {
+      padding: 14px 24px;
+      font-size: .93rem;
+      font-weight: 500;
+      color: var(--text);
+      border-bottom: 1px solid var(--surface-alt);
+      transition: color .2s, background .2s;
+    }
+    .mob-nav a:last-child { border-bottom: none; }
+    .mob-nav a:hover { color: var(--brand-primary); background: var(--surface-alt); }
+    @media (max-width: 860px) {
+      .main-nav, .hdr-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    section[data-ds-section="hero"] {
+      background: var(--surface);
+      padding: 88px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; top: -120px; right: -120px;
+      width: 620px; height: 620px;
+      background: radial-gradient(ellipse, rgba(22,199,199,.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute; bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(ellipse, rgba(22,199,199,.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-alt);
+      border: 1px solid rgba(22,199,199,.3);
+      border-radius: 100px;
+      padding: 6px 14px 6px 8px;
+      font-size: .78rem;
+      color: var(--brand-accent);
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .hero-pill-dot {
+      width: 8px; height: 8px;
+      background: var(--brand-primary);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .hero-title .hl { color: var(--brand-primary); }
+    .hero-sub {
+      font-size: .97rem;
+      color: var(--muted);
+      margin: 16px 0 34px;
+      line-height: 1.85;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(22,199,199,.2);
+    }
+    .hstat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      font-family: var(--font-heading);
+      line-height: 1;
+    }
+    .hstat-lbl { font-size: .75rem; color: var(--muted); margin-top: 4px; }
+    /* Hero visual */
+    .hero-vis { position: relative; }
+    .hero-photo-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(22,199,199,.14), 0 2px 8px rgba(15,23,42,.08);
+      aspect-ratio: 5/4;
+      background: var(--surface-alt);
+      position: relative;
+    }
+    .hero-photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .photo-credit {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(15,23,42,.68);
+      color: rgba(255,255,255,.8);
+      font-size: .67rem;
+      padding: 5px 12px;
+      text-align: right;
+    }
+    .hero-logo-float {
+      position: absolute;
+      top: -18px; left: -18px;
+      width: 66px; height: 66px;
+      background: var(--surface);
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(22,199,199,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      z-index: 10;
+    }
+    .hero-logo-float img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .hero-logo-float .logo-fb {
+      width: 100%; height: 100%;
+      border-radius: 8px;
+      font-size: .9rem;
+    }
+    .img-ph {
+      display: none;
+      width: 100%; height: 100%;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-alt);
+      color: var(--brand-primary);
+      font-size: 3rem;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-vis { order: -1; }
+      .hero-logo-float { display: none; }
+      section[data-ds-section="hero"] { padding: 56px 24px 60px; }
+      .hero-stats { gap: 18px; }
+    }
+
+    /* ============================================================
+       TRUST BAND
+    ============================================================ */
+    section[data-ds-section="trust"] {
+      background: var(--surface-alt);
+      padding: 52px 24px;
+      border-top: 1px solid rgba(22,199,199,.18);
+      border-bottom: 1px solid rgba(22,199,199,.18);
+    }
+    .trust-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .trust-card { text-align: center; padding: 22px 14px; }
+    .trust-icon {
+      width: 52px; height: 52px;
+      background: var(--brand-primary);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      color: #fff;
+      font-size: 1.4rem;
+    }
+    .trust-title { font-size: .9rem; font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .trust-desc { font-size: .79rem; color: var(--muted); line-height: 1.65; }
+    @media (max-width: 768px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .trust-grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       PROGRAMS
+    ============================================================ */
+    section[data-ds-section="programs"] {
+      padding: var(--space-section) 24px;
+      background: var(--surface);
+    }
+    .prog-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .prog-card {
+      background: var(--surface);
+      border: 1px solid rgba(22,199,199,.18);
+      border-radius: var(--radius-card);
+      padding: 26px 22px 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .prog-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--brand-primary);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .prog-card:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(22,199,199,.18), 0 2px 8px rgba(15,23,42,.08); }
+    .prog-card:hover::before { opacity: 1; }
+    .prog-icon {
+      width: 50px; height: 50px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(22,199,199,.2);
+    }
+    .prog-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .prog-desc { font-size: .84rem; color: var(--muted); line-height: 1.7; }
+    .prog-ph { margin-top: 14px; font-size: .74rem; color: var(--brand-primary); font-weight: 500; }
+    @media (max-width: 900px) { .prog-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .prog-grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       APPROACH
+    ============================================================ */
+    section[data-ds-section="approach"] {
+      background: var(--surface-alt);
+      padding: var(--space-section) 24px;
+    }
+    .appr-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .appr-frame {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 4/3;
+      background: rgba(22,199,199,.1);
+      position: relative;
+    }
+    .appr-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .appr-credit {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(15,23,42,.68);
+      color: rgba(255,255,255,.8);
+      font-size: .67rem;
+      padding: 5px 12px;
+    }
+    .appr-steps { list-style: none; display: flex; flex-direction: column; gap: 18px; margin-top: 28px; }
+    .appr-step { display: flex; align-items: flex-start; gap: 14px; }
+    .step-num {
+      width: 32px; height: 32px; min-width: 32px;
+      background: var(--brand-primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700; margin-top: 2px;
+    }
+    .step-t { font-size: .93rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .step-d { font-size: .82rem; color: var(--muted); line-height: 1.65; }
+    @media (max-width: 860px) { .appr-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* ============================================================
+       SCHEDULE
+    ============================================================ */
+    section[data-ds-section="schedule"] {
+      background: var(--surface);
+      padding: var(--space-section) 24px;
+    }
+    .sched-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .sched-card {
+      background: var(--surface);
+      border: 1px solid rgba(22,199,199,.18);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .sched-head {
+      display: flex; align-items: center; gap: 12px;
+      padding-bottom: 16px; margin-bottom: 16px;
+      border-bottom: 1px solid rgba(22,199,199,.15);
+    }
+    .sched-icon {
+      width: 42px; height: 42px; min-width: 42px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      border: 1px solid rgba(22,199,199,.2);
+    }
+    .sched-name { font-size: .93rem; font-weight: 700; color: var(--text); }
+    .sched-sub { font-size: .76rem; color: var(--muted); }
+    .sched-rows { display: flex; flex-direction: column; gap: 9px; }
+    .sched-row { display: flex; justify-content: space-between; align-items: center; font-size: .81rem; }
+    .sched-k { color: var(--muted); }
+    .sched-v { font-weight: 600; color: var(--text); }
+    @media (max-width: 768px) { .sched-grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       PRICING
+    ============================================================ */
+    section[data-ds-section="pricing"] {
+      background: var(--surface-alt);
+      padding: var(--space-section) 24px;
+    }
+    .price-notice {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: .8rem;
+      font-weight: 500;
+      margin-top: 16px;
+    }
+    .price-cards {
+      max-width: 1000px;
+      margin: 44px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-card);
+      border: 2px solid rgba(22,199,199,.15);
+      display: flex; flex-direction: column;
+      position: relative;
+      transition: transform .25s;
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.feat { border-color: var(--brand-primary); }
+    .feat-tag {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--brand-primary); color: #fff;
+      font-size: .72rem; font-weight: 700;
+      padding: 3px 16px; border-radius: 100px; white-space: nowrap;
+    }
+    .price-tier { font-size: .77rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-primary); margin-bottom: 6px; }
+    .price-name { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .price-row { display: flex; align-items: baseline; gap: 6px; margin: 12px 0 4px; }
+    .price-val { font-size: 1.85rem; font-weight: 800; color: var(--brand-primary); font-family: var(--font-heading); }
+    .price-unit { font-size: .8rem; color: var(--muted); }
+    .price-sub { font-size: .81rem; color: var(--muted); margin-bottom: 16px; line-height: 1.65; }
+    .price-div { height: 1px; background: rgba(22,199,199,.15); margin: 12px 0 16px; }
+    .price-feats { list-style: none; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .price-feats li { display: flex; align-items: flex-start; gap: 8px; font-size: .84rem; color: var(--muted); }
+    .pchk { color: var(--brand-primary); font-weight: 700; min-width: 14px; margin-top: 1px; }
+    .price-cta { margin-top: 22px; }
+    .btn-full { width: 100%; justify-content: center; }
+    @media (max-width: 768px) { .price-cards { grid-template-columns: 1fr; max-width: 420px; } }
+
+    /* ============================================================
+       GALLERY / MEDIA
+    ============================================================ */
+    section[data-ds-section="gallery"] {
+      background: var(--surface);
+      padding: var(--space-section) 24px;
+    }
+    .gall-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .gall-frame {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--surface-alt);
+    }
+    .gall-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .gall-frame:hover img { transform: scale(1.04); }
+    .gall-credit {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(15,23,42,.72);
+      color: rgba(255,255,255,.85);
+      padding: 7px 12px;
+      font-size: .66rem; line-height: 1.5;
+    }
+    .gall-credit strong { display: block; font-size: .71rem; margin-bottom: 1px; }
+    @media (max-width: 768px) { .gall-grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    section[data-ds-section="faq"] {
+      background: var(--surface-alt);
+      padding: var(--space-section) 24px;
+    }
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(22,199,199,.15);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .faq-btn {
+      width: 100%;
+      background: none; border: none;
+      padding: 18px 22px;
+      text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-family: var(--font-body);
+      font-size: .91rem; font-weight: 600; color: var(--text);
+      transition: color .2s;
+    }
+    .faq-btn:hover { color: var(--brand-primary); }
+    .faq-btn[aria-expanded="true"] { color: var(--brand-primary); }
+    .faq-btn:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: -2px; }
+    .faq-chev {
+      min-width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .73rem; font-weight: 700;
+      color: var(--brand-primary);
+      transition: transform .3s, background .3s, color .3s;
+    }
+    .faq-btn[aria-expanded="true"] .faq-chev {
+      transform: rotate(180deg);
+      background: var(--brand-primary);
+      color: #fff;
+    }
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .38s ease;
+    }
+    .faq-panel-in {
+      padding: 0 22px 18px;
+      font-size: .87rem; color: var(--muted); line-height: 1.8;
+    }
+
+    /* ============================================================
+       CTA / CONTACT
+    ============================================================ */
+    section[data-ds-section="cta"] {
+      background: var(--surface);
+      padding: var(--space-section) 24px;
+    }
+    .cta-wrap { max-width: 700px; margin: 0 auto; text-align: center; }
+    .contact-card {
+      background: var(--surface-alt);
+      border: 1px solid rgba(22,199,199,.2);
+      border-radius: 20px;
+      padding: 44px 44px 40px;
+      box-shadow: var(--shadow-card);
+      margin-top: 44px;
+      text-align: left;
+    }
+    .form-proto-note {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: #FEF3C7; border: 1px solid #FDE68A;
+      border-radius: 8px; padding: 10px 14px;
+      font-size: .77rem; color: #92400E;
+      margin-bottom: 24px; line-height: 1.6;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .fg { display: flex; flex-direction: column; gap: 5px; }
+    .fg.s2 { grid-column: 1 / -1; }
+    label { font-size: .81rem; font-weight: 600; color: var(--text); }
+    .fc {
+      padding: 11px 14px;
+      border: 1.5px solid rgba(22,199,199,.25);
+      border-radius: 8px;
+      background: var(--surface);
+      font-family: var(--font-body);
+      font-size: .87rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      width: 100%;
+    }
+    .fc:focus { border-color: var(--brand-primary); box-shadow: 0 0 0 3px rgba(22,199,199,.14); }
+    .fc::placeholder { color: #94A3B8; }
+    textarea.fc { min-height: 86px; resize: vertical; }
+    .form-acts { margin-top: 20px; }
+    .btn-sub { width: 100%; padding: 14px 24px; font-size: .97rem; border-radius: 10px; border: none; }
+    .form-fn { text-align: center; font-size: .74rem; color: var(--muted); margin-top: 12px; }
+    /* Success */
+    .form-ok { display: none; text-align: center; padding: 20px 10px; }
+    .form-ok.on { display: block; }
+    .ok-icon {
+      width: 68px; height: 68px;
+      background: var(--brand-primary); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; font-size: 2rem; color: #fff;
+    }
+    .ok-title { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .ok-sub { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+    @media (max-width: 600px) {
+      .contact-card { padding: 28px 22px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer[data-ds-section="footer"] {
+      background: var(--text);
+      color: rgba(255,255,255,.65);
+      padding: 44px 24px;
+      text-align: center;
+    }
+    .foot-brand {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .foot-logo {
+      width: 38px; height: 38px;
+      object-fit: contain; border-radius: 7px;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .foot-logo-fb {
+      width: 38px; height: 38px;
+      background: var(--brand-primary);
+      border-radius: 7px;
+      display: none; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: .85rem;
+      font-family: var(--font-heading);
+    }
+    .foot-name { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: #fff; letter-spacing: .04em; }
+    .foot-tagline { font-size: .82rem; }
+    .foot-div { width: 40px; height: 2px; background: var(--brand-primary); border-radius: 2px; margin: 16px auto; }
+    .foot-disc { font-size: .71rem; opacity: .5; max-width: 500px; margin: 0 auto; line-height: 1.75; }
+  </style>
+</head>
+<body>
+
+<!-- ========================================================
+     HEADER
+======================================================== -->
+<header data-ds-section="header">
+  <div class="container">
+    <div class="hdr-inner">
+      <a class="logo-link" href="#hero" aria-label="满汉全席 — 返回首页">
+        <span data-ds-asset-slot="logo">
+          <img class="logo-img-el"
+            src="assets/01-logo.jpeg"
+            alt="满汉全席补习中心标志"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <span class="logo-fb">满</span>
+        </span>
+        <span class="logo-txt" data-ds-editable="logo-name">满汉全席</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#programs">课程</a>
+        <a href="#approach">教学理念</a>
+        <a href="#schedule">课程安排</a>
+        <a href="#pricing">收费方案</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="hdr-cta">
+        <a href="#cta" class="btn btn-primary" data-ds-editable="primary-cta">预约咨询</a>
+      </div>
+      <button class="hamburger" aria-expanded="false" aria-controls="mobNav" aria-label="展开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mob-nav" id="mobNav" aria-label="移动端导航">
+    <a href="#programs">课程</a>
+    <a href="#approach">教学理念</a>
+    <a href="#schedule">课程安排</a>
+    <a href="#pricing">收费方案</a>
+    <a href="#faq">常见问题</a>
+    <a href="#cta" style="color:var(--brand-primary);font-weight:700;">预约咨询</a>
+  </nav>
+</header>
+
+<!-- ========================================================
+     HERO
+======================================================== -->
+<section data-ds-section="hero" id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-grid">
+
+    <!-- Left: copy -->
+    <div class="reveal">
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        专业补习中心&nbsp;·&nbsp;<span class="ph-badge" style="margin-left:0;">设计原型</span>
+      </div>
+      <h1 class="hero-title" data-ds-editable="hero-title">
+        为每一位学生<br>
+        <span class="hl">铺就更清晰的</span><br>
+        学习路线
+      </h1>
+      <p class="hero-sub" data-ds-editable="hero-subtitle">
+        满汉全席补习中心，致力于为小学至中学阶段的学生提供结构清晰的学习支援，帮助每位学生在学业上建立信心与方向感。<span class="ph-badge">内容待确认</span>
+      </p>
+      <div class="hero-btns">
+        <a href="#cta" class="btn btn-primary" data-ds-editable="primary-cta">预约免费咨询</a>
+        <a href="#programs" class="btn btn-outline" data-ds-editable="secondary-cta">了解课程</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hstat-val" data-ds-editable="stat-1-value">小班制</div>
+          <div class="hstat-lbl">个别关注<span class="ph-badge">待确认</span></div>
+        </div>
+        <div>
+          <div class="hstat-val" data-ds-editable="stat-2-value">多科目</div>
+          <div class="hstat-lbl">课程覆盖<span class="ph-badge">待确认</span></div>
+        </div>
+        <div>
+          <div class="hstat-val" data-ds-editable="stat-3-value">定期</div>
+          <div class="hstat-lbl">学习进度报告<span class="ph-badge">待确认</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: photo + floating logo -->
+    <div class="hero-vis reveal" style="transition-delay:.15s;">
+      <div class="hero-logo-float" data-ds-asset-slot="logo">
+        <img
+          src="assets/01-logo.jpeg"
+          alt="满汉全席标志"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <span class="logo-fb">满</span>
+      </div>
+      <div class="hero-photo-frame" data-ds-asset-slot="hero-media">
+        <img
+          src="assets/02-pexels-7092523-students-studying-classroom.jpg"
+          alt="学生专注学习（原型参考图）"
+          onerror="this.style.display='none';this.parentNode.querySelector('.img-ph').style.display='flex';">
+        <div class="img-ph">📚</div>
+        <div class="photo-credit">Prototype reference photo &nbsp;·&nbsp; Photo by RDNE Stock project on Pexels</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================
+     TRUST BAND
+======================================================== -->
+<section data-ds-section="trust">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-card reveal" data-ds-editable="trust-1">
+        <div class="trust-icon">📋</div>
+        <div class="trust-title">清晰学习规划</div>
+        <div class="trust-desc">为每位学生制定个性化学习路线，目标清晰，按步推进。<span class="ph-badge">建议方案</span></div>
+      </div>
+      <div class="trust-card reveal" data-ds-editable="trust-2" style="transition-delay:.1s;">
+        <div class="trust-icon">👥</div>
+        <div class="trust-title">小班教学关注</div>
+        <div class="trust-desc">控制班级人数，确保每位学生获得充分关注与即时反馈。<span class="ph-badge">待确认</span></div>
+      </div>
+      <div class="trust-card reveal" data-ds-editable="trust-3" style="transition-delay:.2s;">
+        <div class="trust-icon">📊</div>
+        <div class="trust-title">阶段性学习反馈</div>
+        <div class="trust-desc">定期评估进度，及时调整教学方向，助学生稳步提升。<span class="ph-badge">待确认</span></div>
+      </div>
+      <div class="trust-card reveal" data-ds-editable="trust-4" style="transition-delay:.3s;">
+        <div class="trust-icon">💬</div>
+        <div class="trust-title">家长沟通机制</div>
+        <div class="trust-desc">保持与家长的定期沟通，共同支持学生的学习成长旅程。<span class="ph-badge">待确认</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     PROGRAMS / COURSES
+======================================================== -->
+<section data-ds-section="programs" id="programs">
+  <div class="container">
+    <div class="section-hd-center reveal">
+      <span class="section-overline">我们的课程</span>
+      <h2 class="section-title">全面覆盖，因材施教</h2>
+      <div class="cyan-bar"></div>
+      <p class="section-desc" style="margin-top:16px;">以下为建议课程方向，具体科目及结构以中心实际安排为准。<span class="ph-badge">课程内容待确认</span></p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card reveal" data-ds-editable="program-card-1-title">
+        <div class="prog-icon">📚</div>
+        <div class="prog-title">小学课程辅导</div>
+        <div class="prog-desc">涵盖语文、数学、英文等核心科目，建立扎实学科基础，培养良好学习习惯。</div>
+        <div class="prog-ph">课程细节待确认 · Prototype</div>
+      </div>
+      <div class="prog-card reveal" data-ds-editable="program-card-2-title" style="transition-delay:.08s;">
+        <div class="prog-icon">🎓</div>
+        <div class="prog-title">中学课程辅导</div>
+        <div class="prog-desc">针对中学阶段各科重难点，系统梳理知识脉络，提升应试能力与学科理解。</div>
+        <div class="prog-ph">课程细节待确认 · Prototype</div>
+      </div>
+      <div class="prog-card reveal" data-ds-editable="program-card-3-title" style="transition-delay:.16s;">
+        <div class="prog-icon">✏️</div>
+        <div class="prog-title">考试备考强化</div>
+        <div class="prog-desc">专为重要考试设计，强化答题策略与时间管理，助学生从容应考。</div>
+        <div class="prog-ph">课程细节待确认 · Prototype</div>
+      </div>
+      <div class="prog-card reveal" data-ds-editable="program-card-4-title" style="transition-delay:.24s;">
+        <div class="prog-icon">📝</div>
+        <div class="prog-title">功课辅导支援</div>
+        <div class="prog-desc">协助学生完成功课、理解课堂内容，解答疑惑，巩固当日所学。</div>
+        <div class="prog-ph">课程细节待确认 · Prototype</div>
+      </div>
+      <div class="prog-card reveal" data-ds-editable="program-card-5-title" style="transition-delay:.32s;">
+        <div class="prog-icon">🔍</div>
+        <div class="prog-title">学习咨询评估</div>
+        <div class="prog-desc">通过初步评估了解学生现况，制定针对性学习计划，明确改进方向。</div>
+        <div class="prog-ph">课程细节待确认 · Prototype</div>
+      </div>
+      <div class="prog-card reveal" data-ds-editable="program-card-6-title" style="transition-delay:.40s;">
+        <div class="prog-icon">⭐</div>
+        <div class="prog-title">专项能力提升</div>
+        <div class="prog-desc">针对阅读理解、写作表达、数理逻辑等专项能力，进行系统化强化训练。</div>
+        <div class="prog-ph">课程细节待确认 · Prototype</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     LEARNING APPROACH
+======================================================== -->
+<section data-ds-section="approach" id="approach">
+  <div class="container">
+    <div class="appr-grid">
+
+      <!-- Photo -->
+      <div class="appr-frame reveal" data-ds-asset-slot="facility-photo-1">
+        <img
+          src="assets/03-pexels-4173339-private-tutoring-classroom.jpg"
+          alt="老师与学生一对一辅导（原型参考图）"
+          onerror="this.style.display='none';this.parentNode.querySelector('.img-ph').style.display='flex';">
+        <div class="img-ph" style="font-size:3rem;">👩‍🏫</div>
+        <div class="appr-credit">Prototype reference photo &nbsp;·&nbsp; Photo by Gustavo Fring on Pexels</div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal" style="transition-delay:.15s;">
+        <span class="section-overline">我们的教学理念</span>
+        <h2 class="section-title">以学生为中心的<br>学习支援模式</h2>
+        <div class="cyan-bar left"></div>
+        <p style="color:var(--muted);font-size:.9rem;margin:18px 0 0;line-height:1.85;">
+          我们相信每位学生都有独特的学习节奏与潜力，通过系统化教学设计与持续跟进，帮助学生建立信心与自主学习能力。<span class="ph-badge">建议方案</span>
+        </p>
+        <ol class="appr-steps">
+          <li class="appr-step">
+            <span class="step-num">1</span>
+            <div>
+              <div class="step-t" data-ds-editable="approach-step-1">初步评估，了解起点</div>
+              <div class="step-d">通过简短的学习评估，了解学生现有水平与弱项，作为制定计划的基础。</div>
+            </div>
+          </li>
+          <li class="appr-step">
+            <span class="step-num">2</span>
+            <div>
+              <div class="step-t" data-ds-editable="approach-step-2">定制个性化学习方案</div>
+              <div class="step-d">根据评估结果，为学生量身定制学习目标与课程计划，确保每节课有针对性。</div>
+            </div>
+          </li>
+          <li class="appr-step">
+            <span class="step-num">3</span>
+            <div>
+              <div class="step-t" data-ds-editable="approach-step-3">持续跟进与灵活调整</div>
+              <div class="step-d">定期检视学习进度，与学生及家长保持沟通，灵活调整教学策略。</div>
+            </div>
+          </li>
+          <li class="appr-step">
+            <span class="step-num">4</span>
+            <div>
+              <div class="step-t" data-ds-editable="approach-step-4">培养自主学习习惯</div>
+              <div class="step-d">不止于解题，更注重引导学生掌握学习方法，逐步建立独立思考能力。</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     SCHEDULE / CLASS FORMATS
+======================================================== -->
+<section data-ds-section="schedule" id="schedule">
+  <div class="container">
+    <div class="section-hd-center reveal">
+      <span class="section-overline">课程安排</span>
+      <h2 class="section-title">灵活多元的上课形式</h2>
+      <div class="cyan-bar"></div>
+      <p class="section-desc" style="margin-top:16px;">以下为建议课程形式，实际时间表及名额以中心公告为准。<span class="ph-badge">时间表待确认</span></p>
+    </div>
+    <div class="sched-grid">
+      <div class="sched-card reveal" data-ds-editable="schedule-card-1">
+        <div class="sched-head">
+          <div class="sched-icon">👤</div>
+          <div>
+            <div class="sched-name">一对一个别辅导</div>
+            <div class="sched-sub">最高效的个性化支援</div>
+          </div>
+        </div>
+        <div class="sched-rows">
+          <div class="sched-row"><span class="sched-k">每节时长</span><span class="sched-v">待确认</span></div>
+          <div class="sched-row"><span class="sched-k">上课模式</span><span class="sched-v">面授 / 待确认</span></div>
+          <div class="sched-row"><span class="sched-k">适合对象</span><span class="sched-v">各年级学生</span></div>
+          <div class="sched-row"><span class="sched-k">上课时间</span><span class="sched-v">待确认</span></div>
+        </div>
+      </div>
+      <div class="sched-card reveal" data-ds-editable="schedule-card-2" style="transition-delay:.1s;">
+        <div class="sched-head">
+          <div class="sched-icon">👥</div>
+          <div>
+            <div class="sched-name">小组班课程</div>
+            <div class="sched-sub">互动学习，互相激励</div>
+          </div>
+        </div>
+        <div class="sched-rows">
+          <div class="sched-row"><span class="sched-k">班级人数</span><span class="sched-v">待确认</span></div>
+          <div class="sched-row"><span class="sched-k">每节时长</span><span class="sched-v">待确认</span></div>
+          <div class="sched-row"><span class="sched-k">上课模式</span><span class="sched-v">面授 / 待确认</span></div>
+          <div class="sched-row"><span class="sched-k">上课时间</span><span class="sched-v">待确认</span></div>
+        </div>
+      </div>
+      <div class="sched-card reveal" data-ds-editable="schedule-card-3" style="transition-delay:.2s;">
+        <div class="sched-head">
+          <div class="sched-icon">📅</div>
+          <div>
+            <div class="sched-name">咨询报名流程</div>
+            <div class="sched-sub">了解详情，从咨询开始</div>
+          </div>
+        </div>
+        <div class="sched-rows">
+          <div class="sched-row"><span class="sched-k">第一步</span><span class="sched-v">提交咨询申请</span></div>
+          <div class="sched-row"><span class="sched-k">第二步</span><span class="sched-v">中心联络安排</span></div>
+          <div class="sched-row"><span class="sched-k">第三步</span><span class="sched-v">初步学习评估</span></div>
+          <div class="sched-row"><span class="sched-k">第四步</span><span class="sched-v">开始学习之旅</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     PRICING
+======================================================== -->
+<section data-ds-section="pricing" id="pricing">
+  <div class="container">
+    <div class="section-hd-center reveal">
+      <span class="section-overline">收费方案</span>
+      <h2 class="section-title">透明清晰的定价结构</h2>
+      <div class="cyan-bar"></div>
+      <p class="section-desc" style="margin-top:16px;">以下为建议收费框架，实际价格以中心最新公告为准。</p>
+      <div><span class="price-notice">⚠️ 价格为占位示意，非实际收费，具体收费待客户确认 · Prototype Placeholder</span></div>
+    </div>
+    <div class="price-cards">
+      <div class="price-card reveal" data-ds-editable="pricing-card-1">
+        <div class="price-tier">基础方案</div>
+        <div class="price-name">学科单科辅导</div>
+        <div class="price-row">
+          <span class="price-val" data-ds-editable="pricing-card-1-price">待定</span>
+          <span class="price-unit">/ 月起</span>
+        </div>
+        <div class="price-sub">适合希望专注提升单一科目表现的学生。</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li><span class="pchk">✓</span> 单一科目辅导</li>
+          <li><span class="pchk">✓</span> 定期功课检视</li>
+          <li><span class="pchk">✓</span> 月度学习报告</li>
+          <li><span class="pchk">✓</span> 家长沟通跟进</li>
+        </ul>
+        <div class="price-cta">
+          <a href="#cta" class="btn btn-outline btn-full">了解详情</a>
+        </div>
+      </div>
+      <div class="price-card feat reveal" data-ds-editable="pricing-card-2" style="transition-delay:.1s;">
+        <span class="feat-tag">推荐方案</span>
+        <div class="price-tier">全面方案</div>
+        <div class="price-name">多科目综合辅导</div>
+        <div class="price-row">
+          <span class="price-val" data-ds-editable="pricing-card-2-price">待定</span>
+          <span class="price-unit">/ 月起</span>
+        </div>
+        <div class="price-sub">适合希望全面提升多科成绩的学生，灵活搭配科目组合。</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li><span class="pchk">✓</span> 两科或以上辅导</li>
+          <li><span class="pchk">✓</span> 个性化学习计划</li>
+          <li><span class="pchk">✓</span> 双周学习评估</li>
+          <li><span class="pchk">✓</span> 优先预约名额</li>
+          <li><span class="pchk">✓</span> 家长沟通跟进</li>
+        </ul>
+        <div class="price-cta">
+          <a href="#cta" class="btn btn-primary btn-full">预约咨询</a>
+        </div>
+      </div>
+      <div class="price-card reveal" data-ds-editable="pricing-card-3" style="transition-delay:.2s;">
+        <div class="price-tier">强化方案</div>
+        <div class="price-name">考试冲刺备考</div>
+        <div class="price-row">
+          <span class="price-val" data-ds-editable="pricing-card-3-price">待定</span>
+          <span class="price-unit">/ 课程</span>
+        </div>
+        <div class="price-sub">针对重要考试前的密集备考，集中强化弱项，提升应试信心。</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li><span class="pchk">✓</span> 考前专项训练</li>
+          <li><span class="pchk">✓</span> 模拟练习评估</li>
+          <li><span class="pchk">✓</span> 应试技巧指导</li>
+          <li><span class="pchk">✓</span> 弱项针对性补强</li>
+        </ul>
+        <div class="price-cta">
+          <a href="#cta" class="btn btn-outline btn-full">了解详情</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     GALLERY / REFERENCE MEDIA
+======================================================== -->
+<section data-ds-section="gallery" id="gallery">
+  <div class="container">
+    <div class="section-hd-center reveal">
+      <span class="section-overline">学习环境</span>
+      <h2 class="section-title">现代、清爽的学习空间</h2>
+      <div class="cyan-bar"></div>
+      <p class="section-desc" style="margin-top:16px;">以下图片为设计原型参考媒体，非满汉全席实际场地或学生照片。</p>
+    </div>
+    <div class="gall-grid">
+      <div class="gall-frame reveal" data-ds-asset-slot="gallery-image-1">
+        <img
+          src="assets/02-pexels-7092523-students-studying-classroom.jpg"
+          alt="学生专注学习（原型参考图）"
+          loading="lazy"
+          onerror="this.style.display='none';this.parentNode.querySelector('.img-ph').style.display='flex';">
+        <div class="img-ph" style="font-size:2.5rem;color:var(--brand-primary);">📖</div>
+        <div class="gall-credit">
+          <strong>Prototype reference photo</strong>
+          Photo by RDNE Stock project on Pexels
+        </div>
+      </div>
+      <div class="gall-frame reveal" data-ds-asset-slot="gallery-image-2" style="transition-delay:.1s;">
+        <img
+          src="assets/03-pexels-4173339-private-tutoring-classroom.jpg"
+          alt="老师一对一辅导（原型参考图）"
+          loading="lazy"
+          onerror="this.style.display='none';this.parentNode.querySelector('.img-ph').style.display='flex';">
+        <div class="img-ph" style="font-size:2.5rem;color:var(--brand-primary);">👩‍🏫</div>
+        <div class="gall-credit">
+          <strong>Prototype reference photo</strong>
+          Photo by Gustavo Fring on Pexels
+        </div>
+      </div>
+      <div class="gall-frame reveal" data-ds-asset-slot="gallery-image-3" style="transition-delay:.2s;">
+        <img
+          src="assets/04-pexels-10638065-modern-learning-centre-students.jpg"
+          alt="现代学习中心学生使用电脑（原型参考图）"
+          loading="lazy"
+          onerror="this.style.display='none';this.parentNode.querySelector('.img-ph').style.display='flex';">
+        <div class="img-ph" style="font-size:2.5rem;color:var(--brand-primary);">💻</div>
+        <div class="gall-credit">
+          <strong>Prototype reference photo</strong>
+          Photo by Ron Lach on Pexels
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     FAQ
+======================================================== -->
+<section data-ds-section="faq" id="faq">
+  <div class="container">
+    <div class="section-hd-center reveal">
+      <span class="section-overline">常见问题</span>
+      <h2 class="section-title">家长与学生最想了解的</h2>
+      <div class="cyan-bar"></div>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item reveal">
+        <button class="faq-btn" aria-expanded="false" data-ds-editable="faq-1-question">
+          <span>满汉全席补习中心适合哪些年级的学生？</span>
+          <span class="faq-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-in" data-ds-editable="faq-1-answer">
+            我们的课程涵盖小学至中学阶段各年级，欢迎家长联络咨询，了解是否适合您的孩子。具体年级范围以中心公告为准。<span class="ph-badge">待确认</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:.05s;">
+        <button class="faq-btn" aria-expanded="false" data-ds-editable="faq-2-question">
+          <span>如何了解课程收费及报名方式？</span>
+          <span class="faq-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-in" data-ds-editable="faq-2-answer">
+            您可通过本页底部的咨询表格提交申请，我们的团队将在收到申请后尽快联络您，详细介绍课程选项与收费安排。<span class="ph-badge">待确认</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:.1s;">
+        <button class="faq-btn" aria-expanded="false" data-ds-editable="faq-3-question">
+          <span>上课形式是面授还是网课？</span>
+          <span class="faq-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-in" data-ds-editable="faq-3-answer">
+            我们以面授为主，具体上课地点及是否提供网课选项以中心最新安排为准，请通过咨询渠道了解更多。<span class="ph-badge">待确认</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:.15s;">
+        <button class="faq-btn" aria-expanded="false" data-ds-editable="faq-4-question">
+          <span>如何知道孩子的学习进度有没有改善？</span>
+          <span class="faq-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-in" data-ds-editable="faq-4-answer">
+            我们建议设立定期学习进度报告及家长沟通机制，确保家长随时了解孩子的学习情况。具体方式以实际安排为准。<span class="ph-badge">建议方案</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:.2s;">
+        <button class="faq-btn" aria-expanded="false" data-ds-editable="faq-5-question">
+          <span>可以先试课再决定报名吗？</span>
+          <span class="faq-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-in" data-ds-editable="faq-5-answer">
+            我们鼓励家长及学生先参与初步咨询评估，以便了解需求并推荐合适课程。具体试课政策以中心公告为准。<span class="ph-badge">待确认</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:.25s;">
+        <button class="faq-btn" aria-expanded="false" data-ds-editable="faq-6-question">
+          <span>一节课时长是多久？一周上几次？</span>
+          <span class="faq-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-in" data-ds-editable="faq-6-answer">
+            课堂时长及频率视科目及课程方案而定，详情请通过咨询表格提交申请，我们将根据您的需求提供建议安排。<span class="ph-badge">待确认</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     CTA / CONTACT FORM
+======================================================== -->
+<section data-ds-section="cta" id="cta">
+  <div class="container">
+    <div class="cta-wrap">
+      <div class="reveal">
+        <span class="section-overline">立即咨询</span>
+        <h2 class="section-title" data-ds-editable="cta-title">开始您孩子的学习旅程</h2>
+        <div class="cyan-bar"></div>
+        <p class="section-desc" style="margin:16px auto 0;">
+          填写以下表格，我们的团队将与您联络，了解学生的学习需求，为您推荐合适的课程安排。
+        </p>
+      </div>
+      <div class="contact-card reveal" style="transition-delay:.12s;">
+        <div class="form-proto-note">
+          ⚠️&nbsp; 此为设计原型表格，不会发送实际数据。<br>Prototype only — no data is transmitted or stored.
+        </div>
+
+        <!-- Form -->
+        <div id="enquiryForm">
+          <div class="form-grid">
+            <div class="fg">
+              <label for="parentName">家长姓名</label>
+              <input type="text" id="parentName" class="fc" placeholder="您的姓名" autocomplete="off">
+            </div>
+            <div class="fg">
+              <label for="studentName">学生姓名</label>
+              <input type="text" id="studentName" class="fc" placeholder="学生姓名" autocomplete="off">
+            </div>
+            <div class="fg">
+              <label for="gradeLevel">就读年级</label>
+              <select id="gradeLevel" class="fc">
+                <option value="">请选择年级</option>
+                <option>小学一至三年级</option>
+                <option>小学四至六年级</option>
+                <option>中学一至三年级</option>
+                <option>中学四至五年级</option>
+                <option>其他</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="subject">感兴趣的科目</label>
+              <select id="subject" class="fc">
+                <option value="">请选择科目</option>
+                <option>中文 / 普通话</option>
+                <option>英文</option>
+                <option>数学</option>
+                <option>多科目综合</option>
+                <option>考试备考</option>
+                <option>其他</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="contact">联络方式（电话 / 邮箱）</label>
+              <input type="text" id="contact" class="fc" placeholder="您的联络方式" autocomplete="off">
+            </div>
+            <div class="fg">
+              <label for="prefTime">方便联络时段</label>
+              <input type="text" id="prefTime" class="fc" placeholder="例：工作日下午 3–6 时" autocomplete="off">
+            </div>
+            <div class="fg s2">
+              <label for="message">备注（选填）</label>
+              <textarea id="message" class="fc" placeholder="如有特别需求或想了解的内容，欢迎在此说明。"></textarea>
+            </div>
+          </div>
+          <div class="form-acts">
+            <button type="button" class="btn btn-primary btn-sub" onclick="submitForm()" data-ds-editable="form-submit-cta">
+              提交咨询申请
+            </button>
+          </div>
+          <p class="form-fn">此表格仅用于设计原型展示，所填写数据不会被储存或传送。</p>
+        </div>
+
+        <!-- Success state -->
+        <div class="form-ok" id="formOk">
+          <div class="ok-icon">✓</div>
+          <div class="ok-title">感谢您的咨询申请！</div>
+          <p class="ok-sub">
+            （原型确认状态）我们已收到您的信息，将尽快与您联络安排进一步沟通。<br>
+            <em style="font-size:.78rem;opacity:.7;">此为设计原型演示 · Prototype only — no data was sent</em>
+          </p>
+          <button onclick="resetForm()" class="btn btn-outline" style="margin-top:18px;">返回表格</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     FOOTER
+======================================================== -->
+<footer data-ds-section="footer">
+  <div class="footer-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="foot-brand">
+      <span data-ds-asset-slot="logo">
+        <img class="foot-logo"
+          src="assets/01-logo.jpeg"
+          alt="满汉全席标志"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <span class="foot-logo-fb">满</span>
+      </span>
+      <span class="foot-name">满汉全席</span>
+    </div>
+    <div class="foot-tagline">专业补习中心 · 为每一位学生</div>
+    <div class="foot-div"></div>
+    <div class="foot-disc">
+      此网站为设计原型，所有课程描述、收费及业务信息均为建议占位内容，未经客户确认不构成实际承诺或要约。<br>
+      参考图片由 RDNE Stock project、Gustavo Fring、Ron Lach 提供，来源：Pexels（pexels.com/license）。<br>
+      Prototype artifact · All content and claims are placeholder/proposed until confirmed by customer.
+    </div>
+  </div>
+</footer>
+
+<!-- ========================================================
+     JAVASCRIPT
+======================================================== -->
+<script>
+  'use strict';
+
+  /* --- Mobile menu --- */
+  const hamburger = document.querySelector('.hamburger');
+  const mobNav    = document.getElementById('mobNav');
+  hamburger.addEventListener('click', () => {
+    const open = mobNav.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  mobNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobNav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* --- Header shadow on scroll --- */
+  const hdr = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    hdr.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  /* --- Scroll reveal --- */
+  const revEls = document.querySelectorAll('.reveal');
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        revObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+  revEls.forEach(el => revObs.observe(el));
+
+  /* --- FAQ accordion --- */
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel  = btn.nextElementSibling;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      // Close all
+      document.querySelectorAll('.faq-btn').forEach(b => {
+        b.setAttribute('aria-expanded', 'false');
+        b.nextElementSibling.style.maxHeight = null;
+      });
+      // Open clicked if it was closed
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* --- Prototype form confirmation (local-only, no data sent) --- */
+  function submitForm() {
+    document.getElementById('enquiryForm').style.display = 'none';
+    document.getElementById('formOk').classList.add('on');
+    document.getElementById('formOk').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function resetForm() {
+    document.getElementById('enquiryForm').style.display = 'block';
+    document.getElementById('formOk').classList.remove('on');
+  }
+</script>
+</body>
+</html>

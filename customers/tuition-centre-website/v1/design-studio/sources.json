@@ -1,0 +1,205 @@
+{
+  "approvedSourceVersionIds": [
+    "sv_design_studio_engineering_constraints_2026_05_27",
+    "sv_design_studio_pricing_offers_2026_05_27",
+    "sv_design_studio_legal_scope_limits_2026_05_27",
+    "sv_design_studio_product_positioning_2026_05_27",
+    "sv_design_studio_brand_voice_2026_05_27",
+    "sv_design_studio_design_system_2026_05_27"
+  ],
+  "projectAssets": [
+    {
+      "assetId": "design_asset_mq11u00i_339e80a2",
+      "kind": "photo",
+      "fileName": "pexels-10638065-modern-learning-centre-students.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 168156,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mq11u00i_339e80a2?tenantId=tenant_duocode_design_studio&projectId=design_project_mq11tk9l",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "Children engaged in educational activities in a modern computer lab setting.",
+        "blobAccess": "private",
+        "height": 3537,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "Ron Lach",
+        "photographerUrl": "https://www.pexels.com/@ron-lach",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "10638065",
+        "searchQuery": "modern learning centre students",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mq11twd6_864h8nhc",
+        "sourceUrl": "https://www.pexels.com/photo/students-using-computers-10638065/",
+        "sourcedAt": "2026-06-05T14:58:16.456Z",
+        "width": 5306
+      }
+    },
+    {
+      "assetId": "design_asset_mq11tzte_5979fe4d",
+      "kind": "photo",
+      "fileName": "pexels-4173339-private-tutoring-classroom.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 187894,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mq11tzte_5979fe4d?tenantId=tenant_duocode_design_studio&projectId=design_project_mq11tk9l",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "Concentrated teacher in formal clothes and eyewear standing near table and explaining homework assignment to little girl in creative place",
+        "blobAccess": "private",
+        "height": 3360,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "Gustavo Fring",
+        "photographerUrl": "https://www.pexels.com/@gustavo-fring",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "4173339",
+        "searchQuery": "private tutoring classroom",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mq11twd6_864h8nhc",
+        "sourceUrl": "https://www.pexels.com/photo/thoughtful-teacher-and-schoolgirl-doing-homework-4173339/",
+        "sourcedAt": "2026-06-05T14:58:16.217Z",
+        "width": 5040
+      }
+    },
+    {
+      "assetId": "design_asset_mq11tzkr_a2d23b43",
+      "kind": "photo",
+      "fileName": "pexels-7092523-students-studying-classroom.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 241917,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mq11tzkr_a2d23b43?tenantId=tenant_duocode_design_studio&projectId=design_project_mq11tk9l",
+      "usagePolicy": "prototype_reference_media",
+      "metadata": {
+        "alt": "Two students focused on an exam in a classroom setting during daylight.",
+        "blobAccess": "private",
+        "height": 4332,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "photographer": "RDNE Stock project",
+        "photographerUrl": "https://www.pexels.com/@rdne",
+        "prototypeLabel": "Stock/reference photo for prototype only; not a verified customer photo.",
+        "provider": "pexels",
+        "providerPhotoId": "7092523",
+        "searchQuery": "students studying classroom",
+        "source": "stock_media",
+        "sourceRunId": "design_brief_run_mq11twd6_864h8nhc",
+        "sourceUrl": "https://www.pexels.com/photo/students-cheating-during-an-exam-7092523/",
+        "sourcedAt": "2026-06-05T14:58:15.926Z",
+        "width": 6498
+      }
+    },
+    {
+      "assetId": "design_asset_mq11tkgi_e8880060",
+      "kind": "logo",
+      "fileName": "logo.jpeg",
+      "mimeType": "image/jpeg",
+      "byteSize": 60484,
+      "proxyUrl": "/api/customer-agent/design-studio/assets/design_asset_mq11tkgi_e8880060?tenantId=tenant_duocode_design_studio&projectId=design_project_mq11tk9l",
+      "usagePolicy": "customer_provided_reference",
+      "metadata": {
+        "blobAccess": "private",
+        "commitReason": "attached_to_sent_message",
+        "committedAt": "2026-06-05T14:58:01.346Z",
+        "committedByMessageId": "user_mq11to4k_d0dy2a",
+        "lifecycle": "pending_message_attachment",
+        "source": "chat_upload",
+        "uploadedAt": "2026-06-05T14:57:56.331Z"
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citationKey": "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-FGVx9mmG5etWuhoZ2X1zHc",
+      "providerMode": "openai",
+      "score": 0.5,
+      "sourceDocumentId": "src_design_studio_engineering_constraints",
+      "sourceVersionId": "sv_design_studio_engineering_constraints_2026_05_27",
+      "title": "DuoCode Design Studio Engineering Constraints"
+    },
+    {
+      "citationKey": "src_design_studio_pricing_offers:sv_design_studio_pricing_offers_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-XBVnMB7LLyUgrwhEBPZxRk",
+      "providerMode": "openai",
+      "score": 0.4678,
+      "sourceDocumentId": "src_design_studio_pricing_offers",
+      "sourceVersionId": "sv_design_studio_pricing_offers_2026_05_27",
+      "title": "DuoCode Design Studio Pricing And Offers"
+    },
+    {
+      "citationKey": "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-C4M26THWTr46UN8obHYf8k",
+      "providerMode": "openai",
+      "score": 0.4177,
+      "sourceDocumentId": "src_design_studio_legal_scope_limits",
+      "sourceVersionId": "sv_design_studio_legal_scope_limits_2026_05_27",
+      "title": "DuoCode Design Studio Legal And Scope Limits"
+    },
+    {
+      "citationKey": "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-6Do2FZYT7byae2rTyiSfaK",
+      "providerMode": "openai",
+      "score": 0.3447,
+      "sourceDocumentId": "src_design_studio_product_positioning",
+      "sourceVersionId": "sv_design_studio_product_positioning_2026_05_27",
+      "title": "DuoCode Design Studio Product Positioning"
+    },
+    {
+      "citationKey": "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-5FmGZg5qtHnErxmhm5aLuf",
+      "providerMode": "openai",
+      "score": 0.3417,
+      "sourceDocumentId": "src_design_studio_brand_voice",
+      "sourceVersionId": "sv_design_studio_brand_voice_2026_05_27",
+      "title": "DuoCode Design Studio Brand Voice"
+    },
+    {
+      "citationKey": "src_design_studio_design_system:sv_design_studio_design_system_2026_05_27",
+      "provider": "openai",
+      "providerFileId": "file-8Pt6PG8u12YrjPUzW1sf2h",
+      "providerMode": "openai",
+      "score": 0.3354,
+      "sourceDocumentId": "src_design_studio_design_system",
+      "sourceVersionId": "sv_design_studio_design_system_2026_05_27",
+      "title": "DuoCode Design Studio Design System Rules"
+    }
+  ],
+  "sourceBackedClaims": [
+    {
+      "citationKeys": [
+        "src_design_studio_engineering_constraints:sv_design_studio_engineering_constraints_2026_05_27"
+      ],
+      "claim": "For this first-pass artifact, a single HTML prototype is appropriate, and it must not require npm install or embed secrets."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27",
+        "src_design_studio_product_positioning:sv_design_studio_product_positioning_2026_05_27"
+      ],
+      "claim": "Generated artifacts are draft deliverables until reviewed, and publishing requires recorded approval."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27"
+      ],
+      "claim": "The prototype must not promise production readiness, legal compliance, payment completion, or live backend behavior without supporting build, review, verification, or approved endpoint evidence."
+    },
+    {
+      "citationKeys": [
+        "src_design_studio_legal_scope_limits:sv_design_studio_legal_scope_limits_2026_05_27",
+        "src_design_studio_brand_voice:sv_design_studio_brand_voice_2026_05_27"
+      ],
+      "claim": "Unsupported customer or product claims should be refused, clarified, or labeled as design proposals/placeholders."
+    }
+  ],
+  "forbiddenClaims": [
+    "Do not claim real teacher qualifications, awards, exam results, pass rates, student improvements, testimonials, locations, class schedules, prices, or operating hours unless later supplied by the customer in text.",
+    "Do not present stock/reference photos as real photos of 满汉全席 facilities, staff, students, classes, events, or testimonials.",
+    "Do not include real payment, real booking, real backend submission, external credentials, or secret keys.",
+    "Do not state the prototype is production-ready, officially published, legally reviewed, or guaranteed to increase enrolments.",
+    "Do not promise AI-generated images or video for this launch path."
+  ]
+}
